@@ -15,6 +15,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.3",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@types/node": "^25.3.3",
     "eslint": "^9.39.3",
     "husky": "^9.1.7",
     "parcel": "^2.16.4",
@@ -26,5 +27,8 @@
   "lint-staged": {
     "*.js": "eslint --cache --fix",
     "*.{js,css,md}": "prettier --write"
+  },
+  "dependencies": {
+    "commander": "^14.0.3"
   }
 }

@@ -1,0 +1,51 @@
+export type ValueOptions = number | string | boolean;
+
+export type ArrayOptions = ValueOptions[];
+
+export type OptionsValue = ValueOptions | ArrayOptions;
+
+export type Options = {
+  [key: string]: OptionsValue;
+};
+
+const isValueType = (field: any) => {
+  return (
+    typeof field === 'string' ||
+    typeof field === 'number' ||
+    typeof field === 'boolean'
+  );
+};
+
+export const optionify = (options: Options) => {
+  const results = [];
+
+  for (const key of Object.keys(options)) {
+    const value = options[key];
+
+    if (isValueType(value)) {
+      results.push(`${key}=${encodeURIComponent(value)}`);
+      continue;
+    }
+
+    if (Array.isArray(value)) {
+      for (const element of value) {
+        if (!isValueType(element)) {
+          console.warn(
+            `Cannot process array of non-value type elements for key ${key}`
+          );
+          continue;
+        }
+
+        results.push(`${key}=${encodeURIComponent(element)}`);
+      }
+
+      continue;
+    }
+
+    console.warn(
+      `Cannot build options for field of type ${key} === typeof ${typeof value}`
+    );
+  }
+
+  return results.join('&');
+};
