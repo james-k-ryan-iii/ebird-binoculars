@@ -113,6 +113,32 @@ server.registerTool(
   }
 );
 
+server.registerTool(
+  'get_checklist',
+  {
+    title: 'Get a Checklist by Id',
+    description: 'Given a checklistId, fetch the details of the checklist',
+    inputSchema: z.object({
+      checklistId: z.string(),
+    }),
+  },
+  async ({ checklistId }) => {
+    const api = getApiClient();
+
+    const checklist = await api.product().getChecklist(checklistId);
+
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(checklist),
+        },
+      ],
+      structuredContent: checklist,
+    };
+  }
+);
+
 const transport = new StdioServerTransport();
 
 const main = async () => {

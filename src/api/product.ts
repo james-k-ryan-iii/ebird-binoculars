@@ -1,3 +1,5 @@
+import { subscribe } from 'node:diagnostics_channel';
+
 import { RegionalStats } from '../models/product/RegionalStats';
 import { SpeciesList } from '../models/product/SpeciesList';
 import { EBirdDate } from '../models/utils/EBirdDate';
@@ -36,7 +38,17 @@ export default class EBirdProductApi {
   }
 
   async getChecklistFeedOnDate(regionCode: string, date: EBirdDate) {
-    const url = `${PRODUCT_BASE_URL}/lists/${regionCode}/${date.year}/${date.month}/${date.day}`;
+    const url = `${PRODUCT_BASE_URL}/lists/${regionCode}/${date.year}/${date.month}/${date.day}?maxResults=200`;
+
+    const response = await fetch(url, {
+      headers: getAuthHeaders(this.apiKey),
+    });
+
+    return await response.json();
+  }
+
+  async getChecklist(subId: string) {
+    const url = `${PRODUCT_BASE_URL}/checklist/view/${subId}`;
 
     const response = await fetch(url, {
       headers: getAuthHeaders(this.apiKey),
