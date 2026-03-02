@@ -1,4 +1,3 @@
-import { Region } from '../models/regions/Region';
 import { GetRegionInfoRequest } from '../models/regions/requests/GetRegionInfoRequest';
 import { GetSubRegionListRequest } from '../models/regions/requests/GetSubRegionListRequest';
 import { GetRegionInfoResponse } from '../models/regions/responses/GetRegionInfoResponse';
