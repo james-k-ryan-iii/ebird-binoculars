@@ -1,23 +1,18 @@
-import process from 'node:process';
+#!/usr/bin/env node
 
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
+
+import config from '../../envs/ebird-env.json';
 import EbirdApi from './api/ebird';
 import { RegionTypes } from './models/regions/RegionType';
 
-const getApiKey = () => {
-  const key = process.env['EBIRD_API_KEY'];
-
-  if (!key) {
-    throw new Error(
-      'Could not load eBird API key! Set the environment variable EBIRD_API_KEY={key} to provide a key.'
-    );
-  }
-
-  return key;
-};
-
 const getApiClient = () => {
-  return new EbirdApi(getApiKey());
+  return new EbirdApi(config.apiKey);
 };
+
+const server = new McpServer({ name: 'ebird-mcp', version: '1.0.0' });
 
 const useRegions = async () => {
   const api = getApiClient();
