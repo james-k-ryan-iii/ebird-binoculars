@@ -39,7 +39,29 @@ const useRegions = async () => {
   );
 };
 
+const useObservations = async () => {
+  const api = getApiClient();
+
+  const historicObservations = await api
+    .observations()
+    .getHistoricObservationsOnDate({
+      regionCode: 'US-MA',
+      year: 2025,
+      month: 3,
+      day: 1,
+      options: {
+        maxResults: 10,
+      },
+    });
+
+  console.log(`
+    eBird Historic Observations:
+    ${JSON.stringify(historicObservations, null, 2)}
+  `);
+};
+
 const main = async () => {
+  await useObservations();
   await useRegions();
 };
 
