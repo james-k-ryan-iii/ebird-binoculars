@@ -47,5 +47,9 @@ export const optionify = (options: Options) => {
     );
   }
 
-  return results.join('&');
+  if (!results) {
+    return '';
+  }
+
+  return '?' + results.join('&');
 };
