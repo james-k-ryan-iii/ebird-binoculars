@@ -3,6 +3,14 @@ import process from 'node:process';
 import EbirdApi from './api/ebird';
 import { RegionTypes } from './models/regions/RegionType';
 
+const REGION_CODE = 'US-MA';
+const SPECIES_CODE = 'amerob';
+
+const LATITUDE = 42.39;
+const LONGITUDE = -71.12;
+
+const DATE = { year: 2025, month: 3, day: 1 };
+
 const getApiKey = () => {
   const key = process.env['EBIRD_API_KEY'];
 
@@ -19,41 +27,13 @@ const getApiClient = () => {
   return new EbirdApi(getApiKey());
 };
 
-const useRegions = async () => {
-  const api = getApiClient();
-
-  const regionInfo = await api.regions().getRegionInfo({ regionCode: 'US-MA' });
-
-  const subregions = await api
-    .regions()
-    .getSubRegionList({ regionType: RegionTypes.COUNTRY, regionCode: 'world' });
-
-  console.log(
-    `
-    eBird Region Info:
-    ${JSON.stringify(regionInfo)}
-
-    eBird Sub-Regions:
-    ${JSON.stringify(subregions)}
-    `
-  );
-};
-
 const useObservations = async () => {
   const api = getApiClient();
-
-  const regionCode = 'US-MA';
-  const speciesCode = 'amerob';
-
-  const latitude = 42.39;
-  const longitude = -71.12;
-
-  const date = { year: 2025, month: 3, day: 1 };
 
   const recentRegionalObservations = await api
     .observations()
     .getRecentRegionalObservations({
-      regionCode,
+      regionCode: REGION_CODE,
       options: {
         maxResults: 2,
       },
@@ -62,7 +42,7 @@ const useObservations = async () => {
   const recentNotableRegionalObservations = await api
     .observations()
     .getRecentNotableRegionalObservations({
-      regionCode,
+      regionCode: REGION_CODE,
       options: {
         maxResults: 2,
       },
@@ -71,8 +51,8 @@ const useObservations = async () => {
   const recentRegionalSpeciesObservations = await api
     .observations()
     .getRecentRegionalSpeciesObservations({
-      regionCode,
-      speciesCode,
+      regionCode: REGION_CODE,
+      speciesCode: SPECIES_CODE,
       options: {
         maxResults: 2,
       },
@@ -81,8 +61,8 @@ const useObservations = async () => {
   const recentNearbyObservations = await api
     .observations()
     .getRecentNearbyObservations({
-      lat: latitude,
-      lng: longitude,
+      lat: LATITUDE,
+      lng: LONGITUDE,
       options: {
         maxResults: 2,
       },
@@ -91,9 +71,9 @@ const useObservations = async () => {
   const recentNearbySpeciesObservations = await api
     .observations()
     .getRecentNearbySpeciesObservations({
-      lat: latitude,
-      lng: longitude,
-      speciesCode,
+      lat: LATITUDE,
+      lng: LONGITUDE,
+      speciesCode: SPECIES_CODE,
       options: {
         maxResults: 2,
       },
@@ -102,8 +82,8 @@ const useObservations = async () => {
   const recentNearbyNotableObservations = await api
     .observations()
     .getRecentNearbyNotableObservations({
-      lat: latitude,
-      lng: longitude,
+      lat: LATITUDE,
+      lng: LONGITUDE,
       options: {
         maxResults: 2,
       },
@@ -112,8 +92,8 @@ const useObservations = async () => {
   const historicObservations = await api
     .observations()
     .getHistoricObservationsOnDate({
-      regionCode,
-      ...date,
+      regionCode: REGION_CODE,
+      ...DATE,
       options: {
         maxResults: 2,
       },
@@ -143,8 +123,54 @@ const useObservations = async () => {
   `);
 };
 
+const useProduct = async () => {
+  const api = getApiClient();
+
+  const top100 = await api.product().getTop100({
+    regionCode: REGION_CODE,
+    ...DATE,
+    options: { maxResults: 2 },
+  });
+
+  const recentChecklists = await api.product().getRecentChecklists({
+    regionCode: REGION_CODE,
+    options: { maxResults: 2 },
+  });
+
+  console.log(`
+    eBird Top 100:
+    ${JSON.stringify(top100)}
+
+    eBird Recent Checklists:
+    ${JSON.stringify(recentChecklists)}
+  `);
+};
+
+const useRegions = async () => {
+  const api = getApiClient();
+
+  const regionInfo = await api
+    .regions()
+    .getRegionInfo({ regionCode: REGION_CODE });
+
+  const subregions = await api
+    .regions()
+    .getSubRegionList({ regionType: RegionTypes.COUNTRY, regionCode: 'world' });
+
+  console.log(
+    `
+    eBird Region Info:
+    ${JSON.stringify(regionInfo)}
+
+    eBird Sub-Regions:
+    ${JSON.stringify(subregions)}
+    `
+  );
+};
+
 const main = async () => {
   await useObservations();
+  await useProduct();
   await useRegions();
 };
 
