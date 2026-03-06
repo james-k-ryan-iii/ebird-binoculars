@@ -4,7 +4,7 @@ import {
   GetNearestSpeciesObservationsOptions,
   GetNearestSpeciesObservationsRequest,
 } from '../models/observations/requests/GetNearestSpeciesObservationsRequest';
-import { GetNotableRecentRegionalObservationsRequest } from '../models/observations/requests/GetNotableRecentRegionalObservationsRequest';
+import { GetRecentNotableRegionalObservationsRequest } from '../models/observations/requests/GetNotableRecentRegionalObservationsRequest';
 import { GetRecentNearbyNotableObservationsRequest } from '../models/observations/requests/GetRecentNearbyNotableObservationsRequest';
 import { GetRecentNearbyObservationsRequest } from '../models/observations/requests/GetRecentNearbyObservationsRequest';
 import { GetRecentNearbySpeciesObservations } from '../models/observations/requests/GetRecentNearbySpeciesObservations';
@@ -30,8 +30,8 @@ export default class EbirdObservationsApi {
     return await response.json();
   }
 
-  async getNotableRecentRegionalObservations(
-    request: GetNotableRecentRegionalObservationsRequest
+  async getRecentNotableRegionalObservations(
+    request: GetRecentNotableRegionalObservationsRequest
   ): Promise<Observation[]> {
     const route = `${OBSERVATIONS_URL_ROOT}/${request.regionCode}/recent/notable${optionify(request.options || {})}`;
 

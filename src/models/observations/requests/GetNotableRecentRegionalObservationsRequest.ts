@@ -1,6 +1,6 @@
 import { ObservationDetail } from '../ObservationDetail';
 
-export type GetNotableRecentRegionalObservationsOptions = {
+export type GetRecentNotableRegionalObservationsOptions = {
   back?: number;
   detail?: ObservationDetail;
   hotspot?: boolean;
@@ -9,7 +9,7 @@ export type GetNotableRecentRegionalObservationsOptions = {
   sppLocale?: string;
 };
 
-export type GetNotableRecentRegionalObservationsRequest = {
+export type GetRecentNotableRegionalObservationsRequest = {
   regionCode: string;
-  options?: GetNotableRecentRegionalObservationsOptions;
+  options?: GetRecentNotableRegionalObservationsOptions;
 };

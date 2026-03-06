@@ -31,10 +31,10 @@ const useRegions = async () => {
   console.log(
     `
     eBird Region Info:
-    ${JSON.stringify(regionInfo, null, 2)}
+    ${JSON.stringify(regionInfo)}
 
     eBird Sub-Regions:
-    ${JSON.stringify(subregions, null, 2)}
+    ${JSON.stringify(subregions)}
     `
   );
 };
@@ -42,21 +42,86 @@ const useRegions = async () => {
 const useObservations = async () => {
   const api = getApiClient();
 
+  const regionCode = 'US-MA';
+  const speciesCode = 'icegul2';
+
+  const latitude = 42.39;
+  const longitude = 71.12;
+
+  const date = { year: 2025, month: 3, day: 1 };
+
+  const recentRegionalObservations = await api
+    .observations()
+    .getRecentRegionalObservations({
+      regionCode,
+    });
+
+  const recentNotableRegionalObservations = await api
+    .observations()
+    .getRecentNotableRegionalObservations({
+      regionCode,
+    });
+
+  const recentRegionalSpeciesObservations = await api
+    .observations()
+    .getRecentRegionalSpeciesObservations({
+      regionCode,
+      speciesCode,
+    });
+
+  const recentNearbyObservations = await api
+    .observations()
+    .getRecentNearbyObservations({
+      lat: latitude,
+      lng: longitude,
+    });
+
+  const recentNearbySpeciesObservations = await api
+    .observations()
+    .getRecentNearbySpeciesObservations({
+      lat: latitude,
+      lng: longitude,
+      speciesCode,
+    });
+
+  const recentNearbyNotableObservations = await api
+    .observations()
+    .getRecentNearbyNotableObservations({
+      lat: latitude,
+      lng: longitude,
+    });
+
   const historicObservations = await api
     .observations()
     .getHistoricObservationsOnDate({
-      regionCode: 'US-MA',
-      year: 2025,
-      month: 3,
-      day: 1,
+      regionCode,
+      ...date,
       options: {
         maxResults: 10,
       },
     });
 
   console.log(`
+    eBird Recent Regional Observations:
+    ${JSON.stringify(recentRegionalObservations)}
+
+    eBird Recent Notable Regional Observations:
+    ${JSON.stringify(recentNotableRegionalObservations)}
+
+    eBird Recent Regional Species Observations:
+    ${JSON.stringify(recentRegionalSpeciesObservations)}
+
+    eBird Recent Nearby Observations:
+    ${JSON.stringify(recentNearbyObservations)}
+
+    eBird Recent Nearby Species Observations:
+    ${JSON.stringify(recentNearbySpeciesObservations)}
+
+    eBird Recent Nearby Notable Observations:
+    ${JSON.stringify(recentNearbyNotableObservations)}
+
     eBird Historic Observations:
-    ${JSON.stringify(historicObservations, null, 2)}
+    ${JSON.stringify(historicObservations)}
   `);
 };
 
