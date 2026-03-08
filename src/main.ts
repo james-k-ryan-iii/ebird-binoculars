@@ -1,16 +1,12 @@
 #!/usr/bin/env node
 
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-
-import config from '../../envs/ebird-env.json';
 import EbirdApi from './api/ebird';
+import { getApiKey } from './config';
 import { RegionTypes } from './models/regions/RegionType';
 
 const getApiClient = () => {
-  return new EbirdApi(config.apiKey);
+  return new EbirdApi(getApiKey());
 };
-
-const server = new McpServer({ name: 'ebird-mcp', version: '1.0.0' });
 
 const useRegions = async () => {
   const api = getApiClient();

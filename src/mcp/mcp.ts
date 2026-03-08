@@ -4,11 +4,11 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 
-import config from '../../envs/ebird-env.json';
-import EbirdApi from './api/ebird';
+import EbirdApi from '../api/ebird';
+import { getApiKey } from '../config';
 
 const getApiClient = () => {
-  return new EbirdApi(config.apiKey);
+  return new EbirdApi(getApiKey());
 };
 
 const server = new McpServer({ name: 'ebird-mcp', version: '1.0.0' });
