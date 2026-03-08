@@ -9,7 +9,7 @@
   "scripts": {
     "test": "bun test",
     "start": "bun run src/main.ts",
-    "build": "bun build --production --outdir=dist src/main.ts"
+    "build": "bun build --production --outdir=dist --target=bun src/main.ts"
   },
   "keywords": [],
   "author": "",
