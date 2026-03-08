@@ -11,7 +11,7 @@ import { GetRecentNearbySpeciesObservations } from '../models/observations/reque
 import { GetRecentRegionalObservationsRequest } from '../models/observations/requests/GetRecentRegionalObservationsRequest';
 import { GetRecentRegionalSpeciesObservationsRequest } from '../models/observations/requests/GetRecentRegionalSpeciesObservationsRequest';
 import { getAuthHeaders } from './auth';
-import { optionify } from './utils';
+import { fetchAndCheck, optionify } from './utils';
 
 const OBSERVATIONS_URL_ROOT = 'https://api.ebird.org/v2/data/obs';
 
@@ -23,7 +23,7 @@ export default class EbirdObservationsApi {
   ): Promise<Observation[]> {
     const route = `${OBSERVATIONS_URL_ROOT}/${request.regionCode}/recent${optionify(request.options || {})}`;
 
-    const response = await fetch(route, {
+    const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -35,7 +35,7 @@ export default class EbirdObservationsApi {
   ): Promise<Observation[]> {
     const route = `${OBSERVATIONS_URL_ROOT}/${request.regionCode}/recent/notable${optionify(request.options || {})}`;
 
-    const response = await fetch(route, {
+    const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -47,7 +47,7 @@ export default class EbirdObservationsApi {
   ): Promise<Observation[]> {
     const route = `${OBSERVATIONS_URL_ROOT}/${request.regionCode}/recent/${request.speciesCode}${optionify(request.options || {})}`;
 
-    const response = await fetch(route, {
+    const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -65,7 +65,7 @@ export default class EbirdObservationsApi {
 
     const route = `${OBSERVATIONS_URL_ROOT}/geo/recent${optionify(fullQueryParams)}`;
 
-    const response = await fetch(route, {
+    const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -83,7 +83,7 @@ export default class EbirdObservationsApi {
 
     const route = `${OBSERVATIONS_URL_ROOT}/geo/recent/${request.speciesCode}${optionify(fullQueryParams)}`;
 
-    const response = await fetch(route, {
+    const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -101,7 +101,7 @@ export default class EbirdObservationsApi {
 
     const route = `${OBSERVATIONS_URL_ROOT}/nearest/geo/recent/${request.speciesCode}${optionify(fullQueryParams)}`;
 
-    const response = await fetch(route, {
+    const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -119,7 +119,7 @@ export default class EbirdObservationsApi {
 
     const route = `${OBSERVATIONS_URL_ROOT}/geo/recent/notable${optionify(fullQueryParams)}`;
 
-    const response = await fetch(route, {
+    const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -131,7 +131,7 @@ export default class EbirdObservationsApi {
   ) {
     const route = `${OBSERVATIONS_URL_ROOT}/${request.regionCode}/historic/${request.year}/${request.month}/${request.day}${optionify(request.options || {})}`;
 
-    const response = await fetch(route, {
+    const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
     });
 
