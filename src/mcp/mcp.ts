@@ -1,0 +1,148 @@
+#!/usr/bin/env node
+
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
+
+import EbirdApi from '../api/ebird';
+import { getApiKey } from '../config';
+
+const getApiClient = () => {
+  return new EbirdApi(getApiKey());
+};
+
+const server = new McpServer({ name: 'ebird-mcp', version: '1.0.0' });
+
+server.registerTool(
+  'get_sub_region_list',
+  {
+    title: 'Get eBird Sub-Regions',
+    description:
+      'Fetch names and codes for sub-regions used in eBird APIs. For all available countries, search COUNTRY with regionCode "world"',
+    inputSchema: z.object({
+      regionType: z.enum(['country', 'subnational1', 'subnational2']),
+      regionCode: z.string(),
+    }),
+  },
+  async ({ regionType, regionCode }) => {
+    const api = getApiClient();
+
+    const subRegions = await api
+      .regions()
+      .getSubRegionList({ regionType, regionCode });
+
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(subRegions),
+        },
+      ],
+      structuredContent: subRegions,
+    };
+  }
+);
+
+server.registerTool(
+  'get_species_list',
+  {
+    title: 'Get All Species See in Region',
+    description:
+      'Given an eBird regionCode, get all the species codes that were seen in that region',
+    inputSchema: z.object({
+      regionCode: z.string(),
+    }),
+  },
+  async ({ regionCode }) => {
+    const api = getApiClient();
+
+    const speciesList = await api.product().getSpeciesList(regionCode);
+
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(speciesList),
+        },
+      ],
+      structuredContent: speciesList,
+    };
+  }
+);
+
+server.registerTool(
+  'get_historic_observations_on_date',
+  {
+    title: 'Get Historic Bird Observations on Date',
+    description:
+      'Given an eBird region code and a year, month and day, list all the species observed on that date',
+    inputSchema: z.object({
+      regionCode: z.string(),
+      year: z.number('Year of the observations, in YYYY format (e.g. 1992)'),
+      month: z.number('Month of the observation, in range 1-12'),
+      day: z.number('Day of the month of the observation'),
+      maxResults: z
+        .number('Maximum number of results to return, in 1-10,000')
+        .optional(),
+    }),
+  },
+  async ({ regionCode, year, month, day, maxResults }) => {
+    const api = getApiClient();
+
+    const observations = await api
+      .observations()
+      .getHistoricObservationsOnDate({
+        regionCode,
+        year,
+        month,
+        day,
+        options: {
+          maxResults,
+        },
+      });
+
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify({ observations }),
+        },
+      ],
+      structuredContent: { observations },
+    };
+  }
+);
+
+server.registerTool(
+  'get_checklist',
+  {
+    title: 'Get a Checklist by Id',
+    description: 'Given a checklistId, fetch the details of the checklist',
+    inputSchema: z.object({
+      checklistId: z.string(),
+    }),
+  },
+  async ({ checklistId }) => {
+    const api = getApiClient();
+
+    const checklist = await api.product().getChecklist(checklistId);
+
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(checklist),
+        },
+      ],
+      structuredContent: checklist,
+    };
+  }
+);
+
+const transport = new StdioServerTransport();
+
+const main = async () => {
+  await server.connect(transport);
+};
+
+main();

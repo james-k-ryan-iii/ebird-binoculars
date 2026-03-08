@@ -1,19 +1,8 @@
-import process from 'node:process';
+#!/usr/bin/env node
 
 import EbirdApi from './api/ebird';
+import { getApiKey } from './config';
 import { RegionTypes } from './models/regions/RegionType';
-
-const getApiKey = () => {
-  const key = process.env['EBIRD_API_KEY'];
-
-  if (!key) {
-    throw new Error(
-      'Could not load eBird API key! Set the environment variable EBIRD_API_KEY={key} to provide a key.'
-    );
-  }
-
-  return key;
-};
 
 const getApiClient = () => {
   return new EbirdApi(getApiKey());

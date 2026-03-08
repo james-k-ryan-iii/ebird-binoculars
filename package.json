@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/main.js",
+  "bin": {
+    "binocs": "./dist/main.js"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "parcel build && node ./dist/main.js",
@@ -11,7 +14,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "@eslint/js": "^9.39.3",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
@@ -29,6 +31,8 @@
     "*.{js,css,md}": "prettier --write"
   },
   "dependencies": {
-    "commander": "^14.0.3"
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "commander": "^14.0.3",
+    "zod": "^4.3.6"
   }
 }
