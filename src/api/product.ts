@@ -4,6 +4,7 @@ import { RegionalStats } from '../models/product/RegionalStats';
 import { SpeciesList } from '../models/product/SpeciesList';
 import { EBirdDate } from '../models/utils/EBirdDate';
 import { getAuthHeaders } from './auth';
+import { fetchAndCheck } from './utils';
 
 const PRODUCT_BASE_URL = 'https://api.ebird.org/v2/product';
 
@@ -13,7 +14,7 @@ export default class EBirdProductApi {
   async getSpeciesList(regionCode: string): Promise<SpeciesList> {
     const url = `${PRODUCT_BASE_URL}/spplist/${regionCode}`;
 
-    const response = await fetch(url, {
+    const response = await fetchAndCheck(url, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -30,7 +31,7 @@ export default class EBirdProductApi {
   ): Promise<RegionalStats> {
     const url = `${PRODUCT_BASE_URL}/stats/${regionCode}/${date.year}/${date.month}/${date.day}`;
 
-    const response = await fetch(url, {
+    const response = await fetchAndCheck(url, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -40,7 +41,7 @@ export default class EBirdProductApi {
   async getChecklistFeedOnDate(regionCode: string, date: EBirdDate) {
     const url = `${PRODUCT_BASE_URL}/lists/${regionCode}/${date.year}/${date.month}/${date.day}?maxResults=200`;
 
-    const response = await fetch(url, {
+    const response = await fetchAndCheck(url, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -50,7 +51,7 @@ export default class EBirdProductApi {
   async getChecklist(subId: string) {
     const url = `${PRODUCT_BASE_URL}/checklist/view/${subId}`;
 
-    const response = await fetch(url, {
+    const response = await fetchAndCheck(url, {
       headers: getAuthHeaders(this.apiKey),
     });
 

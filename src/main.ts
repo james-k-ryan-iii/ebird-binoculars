@@ -1,15 +1,56 @@
 #!/usr/bin/env node
 
+import { password } from '@inquirer/prompts';
+import { Command } from 'commander';
+import ora from 'ora';
+
 import EbirdApi from './api/ebird';
-import { getApiKey } from './config';
+import { getApiKey, setApiKey } from './config';
 import { RegionTypes } from './models/regions/RegionType';
 
-const getApiClient = () => {
-  return new EbirdApi(getApiKey());
+const getApiClient = async () => {
+  return new EbirdApi(await getApiKey());
 };
 
+const program = new Command();
+
+program
+  .name('binocs')
+  .description('CLI interface for interacting with eBird API')
+  .version('0.1.0');
+
+program
+  .command('auth')
+  .description('Configure local authentication for eBird API')
+  .action(async () => {
+    const apiKey = await password({
+      message: 'Enter your eBird API key: ',
+      mask: '*',
+    });
+
+    const spinner = ora('Verifying eBird API access...').start();
+
+    const api = new EbirdApi(apiKey);
+
+    try {
+      await api.regions().getSubRegionList({
+        regionType: 'country',
+        regionCode: 'world',
+      });
+    } catch (e) {
+      spinner.stopAndPersist({
+        text: 'Failed to verify eBird access due to error! Confirm the key you entered is valid',
+      });
+      throw e;
+    }
+
+    spinner.stopAndPersist({ text: 'Verified eBird API access!' });
+
+    await setApiKey(apiKey);
+  });
+
 const useRegions = async () => {
-  const api = getApiClient();
+  const api = await getApiClient();
 
   const regionInfo = await api.regions().getRegionInfo({ regionCode: 'US-MA' });
 
@@ -29,7 +70,7 @@ const useRegions = async () => {
 };
 
 const useObservations = async () => {
-  const api = getApiClient();
+  const api = await getApiClient();
 
   const regionCode = 'US-MA';
   const speciesCode = 'amerob';
@@ -132,9 +173,16 @@ const useObservations = async () => {
   `);
 };
 
-const main = async () => {
+program.command('test').action(async () => {
   await useObservations();
   await useRegions();
-};
+});
 
-main();
+program.parse();
+
+// const main = async () => {
+//   await useObservations();
+//   await useRegions();
+// };
+
+// main();

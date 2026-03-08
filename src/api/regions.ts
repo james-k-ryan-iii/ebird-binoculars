@@ -3,7 +3,7 @@ import { GetSubRegionListRequest } from '../models/regions/requests/GetSubRegion
 import { GetRegionInfoResponse } from '../models/regions/responses/GetRegionInfoResponse';
 import { GetSubRegionListResponse } from '../models/regions/responses/GetSubRegionListResponse';
 import { getAuthHeaders } from './auth';
-import { optionify } from './utils';
+import { assertOk, fetchAndCheck, optionify } from './utils';
 
 const REGION_URL_BASE = 'https://api.ebird.org/v2/ref/region';
 
@@ -15,7 +15,7 @@ export default class EBirdRegionsApi {
   ): Promise<GetRegionInfoResponse> {
     const url = `${REGION_URL_BASE}/info/${request.regionCode}${optionify(request.options || {})}`;
 
-    const response = await fetch(url, {
+    const response = await fetchAndCheck(url, {
       headers: getAuthHeaders(this.apiKey),
     });
 
@@ -31,7 +31,7 @@ export default class EBirdRegionsApi {
   ): Promise<GetSubRegionListResponse> {
     const url = `${REGION_URL_BASE}/list/${request.regionType}/${request.regionCode}${optionify(request.options || {})}`;
 
-    const response = await fetch(url, {
+    const response = await fetchAndCheck(url, {
       headers: getAuthHeaders(this.apiKey),
     });
 

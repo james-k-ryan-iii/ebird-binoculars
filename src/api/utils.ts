@@ -53,3 +53,23 @@ export const optionify = (options: Options) => {
 
   return '?' + results.join('&');
 };
+
+export const fetchAndCheck = async (url: string, requestInit?: RequestInit) => {
+  const response = await fetch(url, requestInit);
+
+  await assertOk(response);
+
+  return response;
+};
+
+export const assertOk = async (response: Response) => {
+  if (response.ok) {
+    return;
+  }
+
+  const responseMessage = (await response.text()) || '';
+
+  const errorMessage = `HTTP request to ${response.url} failed with status code ${response.status} ${responseMessage}`;
+
+  throw new Error(errorMessage);
+};
