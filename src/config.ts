@@ -1,4 +1,6 @@
 import { secrets } from 'bun';
+import { env } from 'node:process';
+import { en } from 'zod/locales';
 
 const APPLICATION_NAME = 'com.ebird.binoculars;';
 const KEY_NAME = 'ebird.api.key';
@@ -6,11 +8,15 @@ const KEY_NAME = 'ebird.api.key';
 const ENVIRONMENT_VAR = 'EBIRD_API_KEY';
 
 export const getApiKey = async () => {
-  const apiKey =
-    (await secrets.get({
-      service: APPLICATION_NAME,
-      name: KEY_NAME,
-    })) || process.env[ENVIRONMENT_VAR];
+  const environmentKey = process.env[ENVIRONMENT_VAR];
+  if (environmentKey) {
+    return environmentKey;
+  }
+
+  const apiKey = await secrets.get({
+    service: APPLICATION_NAME,
+    name: KEY_NAME,
+  });
 
   if (!apiKey) {
     throw new Error(
