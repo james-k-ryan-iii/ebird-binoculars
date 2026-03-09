@@ -1,9 +1,6 @@
 import { Observation } from '../models/observations/Observation';
 import { GetHistoricObservationsOnDateRequest } from '../models/observations/requests/GetHistoricObservationsOnDateRequest';
-import {
-  GetNearestSpeciesObservationsOptions,
-  GetNearestSpeciesObservationsRequest,
-} from '../models/observations/requests/GetNearestSpeciesObservationsRequest';
+import { GetNearestSpeciesObservationsRequest } from '../models/observations/requests/GetNearestSpeciesObservationsRequest';
 import { GetRecentNotableRegionalObservationsRequest } from '../models/observations/requests/GetNotableRecentRegionalObservationsRequest';
 import { GetRecentNearbyNotableObservationsRequest } from '../models/observations/requests/GetRecentNearbyNotableObservationsRequest';
 import { GetRecentNearbyObservationsRequest } from '../models/observations/requests/GetRecentNearbyObservationsRequest';
@@ -56,7 +53,7 @@ export default class EbirdObservationsApi {
 
   async getRecentNearbyObservations(
     request: GetRecentNearbyObservationsRequest
-  ) {
+  ): Promise<Observation[]> {
     const fullQueryParams = {
       lat: request.lat,
       lng: request.lng,
@@ -74,7 +71,7 @@ export default class EbirdObservationsApi {
 
   async getRecentNearbySpeciesObservations(
     request: GetRecentNearbySpeciesObservations
-  ) {
+  ): Promise<Observation[]> {
     const fullQueryParams = {
       lat: request.lat,
       lng: request.lng,
@@ -92,14 +89,14 @@ export default class EbirdObservationsApi {
 
   async getNearestSpeciesObservations(
     request: GetNearestSpeciesObservationsRequest
-  ) {
+  ): Promise<Observation[]> {
     const fullQueryParams = {
       lat: request.lat,
       lng: request.lng,
       ...(request.options || {}),
     };
 
-    const route = `${OBSERVATIONS_URL_ROOT}/nearest/geo/recent/${request.speciesCode}${optionify(fullQueryParams)}`;
+    const route = `https://api.ebird.org/v2/data/nearest/geo/recent/${request.speciesCode}${optionify(fullQueryParams)}`;
 
     const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
@@ -110,7 +107,7 @@ export default class EbirdObservationsApi {
 
   async getRecentNearbyNotableObservations(
     request: GetRecentNearbyNotableObservationsRequest
-  ) {
+  ): Promise<Observation[]> {
     const fullQueryParams = {
       lat: request.lat,
       lng: request.lng,
@@ -128,7 +125,7 @@ export default class EbirdObservationsApi {
 
   async getHistoricObservationsOnDate(
     request: GetHistoricObservationsOnDateRequest
-  ) {
+  ): Promise<Observation[]> {
     const route = `${OBSERVATIONS_URL_ROOT}/${request.regionCode}/historic/${request.year}/${request.month}/${request.day}${optionify(request.options || {})}`;
 
     const response = await fetchAndCheck(route, {
