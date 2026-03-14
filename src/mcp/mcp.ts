@@ -53,7 +53,7 @@ const configureMcpServer = async (server: McpServer) => {
       }),
     },
     async ({ regionCode }) => {
-      const speciesList = await api.product().getSpeciesList(regionCode);
+      const speciesList = await api.product().getSpeciesList({ regionCode });
 
       return {
         content: [
@@ -118,7 +118,7 @@ const configureMcpServer = async (server: McpServer) => {
       }),
     },
     async ({ checklistId }) => {
-      const checklist = await api.product().getChecklist(checklistId);
+      const checklist = await api.product().getChecklist({ subId: checklistId });
 
       return {
         content: [
