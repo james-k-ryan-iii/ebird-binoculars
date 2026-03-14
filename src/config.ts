@@ -20,7 +20,7 @@ export const getApiKey = async () => {
 
   if (!apiKey) {
     throw new Error(
-      'Could not find eBird API key! Either provide the key via `EBIRD_API_KEY` or run `binocs auth` to configure local authentication'
+      'Could not find eBird API key! Either provide the key via `EBIRD_API_KEY` or run `ebinocs auth` to configure local authentication'
     );
   }
 

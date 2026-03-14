@@ -1,15 +1,15 @@
 {
-  "name": "ebird-ts",
+  "name": "ebird-binoculars",
   "version": "1.0.0",
   "description": "",
   "main": "dist/main.js",
   "bin": {
-    "binocs": "./dist/main.js"
+    "ebinocs": "./dist/main.js"
   },
   "scripts": {
     "test": "bun test",
     "start": "bun run src/main.ts",
-    "build": "bun build --compile --outfile=dist/binocs --target=bun src/main.ts"
+    "build": "bun build --compile --outfile=dist/ebinocs --target=bun src/main.ts"
   },
   "keywords": [],
   "author": "",
