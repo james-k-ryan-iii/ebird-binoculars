@@ -1,3 +1,5 @@
+import { Location } from './Location';
+
 export type ChecklistSummary = {
   locId: string;
   subId: string;
@@ -7,18 +9,5 @@ export type ChecklistSummary = {
   obsTime?: string;
   isoObsDate: string;
   subID: string;
-  loc: {
-    locId: string;
-    name: string;
-    latitude: number;
-    longitude: number;
-    countryCode: string;
-    countryName: string;
-    subnational1Name: string;
-    subnational1Code: string;
-    subnational2Name: string;
-    subnational2Code: string;
-    isHotspot: boolean;
-    hierarchicalName: string;
-  };
+  loc: Location;
 };

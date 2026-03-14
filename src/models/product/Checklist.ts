@@ -6,24 +6,13 @@ export type ChecklistObservation = {
   present?: boolean;
 };
 
+import { Location } from './Location';
+
 export type Checklist = {
   subId: string;
   protocolId: string;
   locId: string;
-  loc: {
-    locId: string;
-    name: string;
-    latitude: number;
-    longitude: number;
-    countryCode: string;
-    countryName: string;
-    subnational1Name: string;
-    subnational1Code: string;
-    subnational2Name: string;
-    subnational2Code: string;
-    isHotspot: boolean;
-    hierarchicalName: string;
-  };
+  loc: Location;
   durationHrs?: number;
   allObsReported: boolean;
   subComments?: string;
