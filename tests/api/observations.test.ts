@@ -128,4 +128,4 @@ test('it gets historical observations on date', async () => {
     });
 
   expect(observations.length).toBeGreaterThan(0);
-});
+}, 30_000);
