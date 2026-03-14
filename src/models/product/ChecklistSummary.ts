@@ -1,4 +1,4 @@
-export type ChecklistFeedEntry = {
+export type ChecklistSummary = {
   locId: string;
   subId: string;
   userDisplayName: string;

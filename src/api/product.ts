@@ -1,5 +1,5 @@
 import { Checklist } from '../models/product/Checklist';
-import { ChecklistFeedEntry } from '../models/product/ChecklistFeedEntry';
+import { ChecklistSummary } from '../models/product/ChecklistSummary';
 import { RegionalStats } from '../models/product/RegionalStats';
 import { SpeciesList } from '../models/product/SpeciesList';
 import { Top100Entry } from '../models/product/Top100Entry';
@@ -45,7 +45,7 @@ export default class EBirdProductApi {
 
   async getChecklistFeedOnDate(
     request: GetChecklistFeedOnDateRequest
-  ): Promise<ChecklistFeedEntry[]> {
+  ): Promise<ChecklistSummary[]> {
     const url = `${PRODUCT_BASE_URL}/lists/${request.regionCode}/${request.year}/${request.month}/${request.day}${optionify(request.options || {})}`;
 
     const response = await fetchAndCheck(url, {
@@ -57,7 +57,7 @@ export default class EBirdProductApi {
 
   async getRecentChecklists(
     request: GetRecentChecklistsRequest
-  ): Promise<ChecklistFeedEntry[]> {
+  ): Promise<ChecklistSummary[]> {
     const url = `${PRODUCT_BASE_URL}/lists/${request.regionCode}`;
 
     const response = await fetchAndCheck(url, {
