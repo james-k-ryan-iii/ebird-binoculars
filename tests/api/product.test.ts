@@ -27,7 +27,7 @@ test('it gets regional statistics on a date', async () => {
 
   expect(stats.numChecklists).toBeGreaterThanOrEqual(0);
   expect(stats.numSpecies).toBeGreaterThanOrEqual(0);
-});
+}, 30_000);
 
 test('it gets checklist feed on a date', async () => {
   const client = new EbirdApi(await getApiKey());
