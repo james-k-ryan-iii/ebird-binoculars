@@ -1,3 +1,4 @@
+import { Checklist } from '../models/product/Checklist';
 import { ChecklistFeedEntry } from '../models/product/ChecklistFeedEntry';
 import { RegionalStats } from '../models/product/RegionalStats';
 import { SpeciesList } from '../models/product/SpeciesList';
@@ -66,7 +67,7 @@ export default class EBirdProductApi {
     return await response.json();
   }
 
-  async getChecklist(request: GetChecklistRequest) {
+  async getChecklist(request: GetChecklistRequest): Promise<Checklist> {
     const url = `${PRODUCT_BASE_URL}/checklist/view/${request.subId}`;
 
     const response = await fetchAndCheck(url, {
