@@ -1,4 +1,4 @@
-export type Top100Entry = {
+export type BirderStats = {
   userId: string;
   userDisplayName: string;
   rowNum: number;

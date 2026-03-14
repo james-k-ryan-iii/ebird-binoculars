@@ -2,7 +2,7 @@ import { Checklist } from '../models/product/Checklist';
 import { ChecklistSummary } from '../models/product/ChecklistSummary';
 import { RegionalStats } from '../models/product/RegionalStats';
 import { SpeciesList } from '../models/product/SpeciesList';
-import { Top100Entry } from '../models/product/Top100Entry';
+import { BirderStats } from '../models/product/BirderStats';
 import { GetChecklistFeedOnDateRequest } from '../models/product/requests/GetChecklistFeedOnDateRequest';
 import { GetChecklistRequest } from '../models/product/requests/GetChecklistRequest';
 import { GetRecentChecklistsRequest } from '../models/product/requests/GetRecentChecklistsRequest';
@@ -77,7 +77,7 @@ export default class EBirdProductApi {
     return await response.json();
   }
 
-  async getTop100(request: GetTop100Request): Promise<Top100Entry[]> {
+  async getTop100(request: GetTop100Request): Promise<BirderStats[]> {
     const url = `${PRODUCT_BASE_URL}/top100/${request.regionCode}/${request.year}/${request.month}/${request.day}${optionify(request.options || {})}`;
 
     const response = await fetchAndCheck(url, {
