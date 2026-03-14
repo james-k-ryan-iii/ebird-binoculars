@@ -134,7 +134,7 @@ const configureMcpServer = async (server: McpServer) => {
 };
 
 const start = async () => {
-  const server = new McpServer({ name: 'ebird-mcp', version: '1.0.0' });
+  const server = new McpServer({ name: 'ebird-binoculars', version: '1.0.0' });
 
   await configureMcpServer(server);
 

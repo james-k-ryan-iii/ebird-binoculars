@@ -11,7 +11,7 @@ import { EBirdBinocularsMcpServer } from './mcp/mcp';
 const program = new Command();
 
 program
-  .name('binocs')
+  .name('ebinocs')
   .description('CLI interface for interacting with eBird API')
   .version('0.1.0');
 
