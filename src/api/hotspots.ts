@@ -14,7 +14,7 @@ export default class EBirdHotspotsApi {
   async getRegionalHotspots(
     request: GetRegionalHotspotsRequest
   ): Promise<Hotspot[]> {
-    const url = `${HOTSPOT_URL_BASE}/${request.regionCode}${optionify(request.options || {})}`;
+    const url = `${HOTSPOT_URL_BASE}/${request.regionCode}${optionify({ fmt: 'json', ...(request.options || {}) })}`;
 
     const response = await fetchAndCheck(url, {
       headers: getAuthHeaders(this.apiKey),
@@ -27,6 +27,7 @@ export default class EBirdHotspotsApi {
     request: GetNearbyHotspotsRequest
   ): Promise<Hotspot[]> {
     const fullQueryParams = {
+      fmt: 'json',
       lat: request.lat,
       lng: request.lng,
       ...(request.options || {}),
