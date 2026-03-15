@@ -16,19 +16,13 @@
   },
   "files": [
     "bin",
+    "binaries",
     "dist"
   ],
   "scripts": {
     "start": "bun run src/main.ts",
     "build": "bun build --target=bun --outdir=dist --entry-naming=[name].js src/main.ts src/index.ts",
     "build:platforms": "node scripts/build-platforms.js",
-    "prepublishOnly": "npm run build"
-  },
-  "optionalDependencies": {
-    "@ebird-binoculars/mcp-darwin-arm64": "1.0.0",
-    "@ebird-binoculars/mcp-darwin-x64": "1.0.0",
-    "@ebird-binoculars/mcp-linux-arm64": "1.0.0",
-    "@ebird-binoculars/mcp-linux-x64": "1.0.0",
-    "@ebird-binoculars/mcp-windows-x64": "1.0.0"
+    "prepublishOnly": "npm run build && npm run build:platforms"
   }
 }

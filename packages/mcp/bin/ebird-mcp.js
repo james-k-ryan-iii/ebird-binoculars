@@ -2,55 +2,27 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { createRequire } from "node:module";
 import { arch, platform } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const PLATFORMS = {
-  darwin: {
-    arm64: "@ebird-binoculars/mcp-darwin-arm64",
-    x64: "@ebird-binoculars/mcp-darwin-x64",
-  },
-  linux: {
-    arm64: "@ebird-binoculars/mcp-linux-arm64",
-    x64: "@ebird-binoculars/mcp-linux-x64",
-  },
-  win32: {
-    x64: "@ebird-binoculars/mcp-windows-x64",
-  },
-};
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const binariesDir = join(__dirname, "..", "binaries");
 
 function getBinaryPath() {
-  const platformPackages = PLATFORMS[platform()];
-  if (!platformPackages) {
-    throw new Error(`Unsupported platform: ${platform()}`);
-  }
+  const ext = platform() === "win32" ? ".exe" : "";
+  const binaryName = `ebird-mcp-${platform()}-${arch()}${ext}`;
+  const binaryPath = join(binariesDir, binaryName);
 
-  const packageName = platformPackages[arch()];
-  if (!packageName) {
-    throw new Error(`Unsupported architecture: ${platform()}-${arch()}`);
-  }
-
-  const require = createRequire(import.meta.url);
-  const binaryName = platform() === "win32" ? "ebird-mcp.exe" : "ebird-mcp";
-
-  try {
-    const packageDir = join(require.resolve(`${packageName}/package.json`), "..");
-    const binaryPath = join(packageDir, "bin", binaryName);
-
-    if (!existsSync(binaryPath)) {
-      throw new Error(`Binary not found at ${binaryPath}`);
-    }
-
-    return binaryPath;
-  } catch (e) {
+  if (!existsSync(binaryPath)) {
     throw new Error(
-      `Could not find the ebird-mcp binary for ${platform()}-${arch()}. ` +
-      `Make sure ${packageName} is installed.\n\n` +
-      `Try reinstalling: npm install -g @ebird-binoculars/mcp\n\n` +
-      `Original error: ${e.message}`
+      `No prebuilt binary found for ${platform()}-${arch()}.\n` +
+      `Expected: ${binaryPath}\n\n` +
+      `Supported platforms: darwin-arm64, darwin-x64, linux-arm64, linux-x64, windows-x64`
     );
   }
+
+  return binaryPath;
 }
 
 try {

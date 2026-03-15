@@ -7,22 +7,21 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const mcpRoot = join(__dirname, "..");
-const packagesRoot = join(mcpRoot, "..");
+const outDir = join(mcpRoot, "binaries");
 const entryPoint = join(mcpRoot, "src", "main.ts");
 
 const targets = [
-  { bunTarget: "bun-darwin-arm64", package: "mcp-darwin-arm64", binary: "ebird-mcp" },
-  { bunTarget: "bun-darwin-x64", package: "mcp-darwin-x64", binary: "ebird-mcp" },
-  { bunTarget: "bun-linux-arm64", package: "mcp-linux-arm64", binary: "ebird-mcp" },
-  { bunTarget: "bun-linux-x64", package: "mcp-linux-x64", binary: "ebird-mcp" },
-  { bunTarget: "bun-windows-x64", package: "mcp-windows-x64", binary: "ebird-mcp.exe" },
+  { bunTarget: "bun-darwin-arm64", binary: "ebird-mcp-darwin-arm64" },
+  { bunTarget: "bun-darwin-x64", binary: "ebird-mcp-darwin-x64" },
+  { bunTarget: "bun-linux-arm64", binary: "ebird-mcp-linux-arm64" },
+  { bunTarget: "bun-linux-x64", binary: "ebird-mcp-linux-x64" },
+  { bunTarget: "bun-windows-x64", binary: "ebird-mcp-windows-x64.exe" },
 ];
 
-for (const { bunTarget, package: pkg, binary } of targets) {
-  const outDir = join(packagesRoot, pkg, "bin");
-  const outFile = join(outDir, binary);
+mkdirSync(outDir, { recursive: true });
 
-  mkdirSync(outDir, { recursive: true });
+for (const { bunTarget, binary } of targets) {
+  const outFile = join(outDir, binary);
 
   console.log(`Building ${bunTarget}...`);
   try {

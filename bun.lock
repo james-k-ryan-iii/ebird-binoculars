@@ -31,33 +31,6 @@
       "bin": {
         "ebird-mcp": "bin/ebird-mcp.js",
       },
-      "optionalDependencies": {
-        "@ebird-binoculars/mcp-darwin-arm64": "1.0.0",
-        "@ebird-binoculars/mcp-darwin-x64": "1.0.0",
-        "@ebird-binoculars/mcp-linux-arm64": "1.0.0",
-        "@ebird-binoculars/mcp-linux-x64": "1.0.0",
-        "@ebird-binoculars/mcp-windows-x64": "1.0.0",
-      },
-    },
-    "packages/mcp-darwin-arm64": {
-      "name": "@ebird-binoculars/mcp-darwin-arm64",
-      "version": "1.0.0",
-    },
-    "packages/mcp-darwin-x64": {
-      "name": "@ebird-binoculars/mcp-darwin-x64",
-      "version": "1.0.0",
-    },
-    "packages/mcp-linux-arm64": {
-      "name": "@ebird-binoculars/mcp-linux-arm64",
-      "version": "1.0.0",
-    },
-    "packages/mcp-linux-x64": {
-      "name": "@ebird-binoculars/mcp-linux-x64",
-      "version": "1.0.0",
-    },
-    "packages/mcp-windows-x64": {
-      "name": "@ebird-binoculars/mcp-windows-x64",
-      "version": "1.0.0",
     },
   },
   "packages": {
@@ -82,16 +55,6 @@
     "@ebird-binoculars/client": ["@ebird-binoculars/client@workspace:packages/client"],
 
     "@ebird-binoculars/mcp": ["@ebird-binoculars/mcp@workspace:packages/mcp"],
-
-    "@ebird-binoculars/mcp-darwin-arm64": ["@ebird-binoculars/mcp-darwin-arm64@workspace:packages/mcp-darwin-arm64"],
-
-    "@ebird-binoculars/mcp-darwin-x64": ["@ebird-binoculars/mcp-darwin-x64@workspace:packages/mcp-darwin-x64"],
-
-    "@ebird-binoculars/mcp-linux-arm64": ["@ebird-binoculars/mcp-linux-arm64@workspace:packages/mcp-linux-arm64"],
-
-    "@ebird-binoculars/mcp-linux-x64": ["@ebird-binoculars/mcp-linux-x64@workspace:packages/mcp-linux-x64"],
-
-    "@ebird-binoculars/mcp-windows-x64": ["@ebird-binoculars/mcp-windows-x64@workspace:packages/mcp-windows-x64"],
 
     "@eslint-community/eslint-utils": ["@eslint-community/eslint-utils@4.9.1", "", { "dependencies": { "eslint-visitor-keys": "^3.4.3" }, "peerDependencies": { "eslint": "^6.0.0 || ^7.0.0 || >=8.0.0" } }, "sha512-phrYmNiYppR7znFEdqgfWHXR6NCkZEK7hwWDHZUjit/2/U0r6XvkDl0SYnoM51Hq7FhCGdLDT6zxCCOY1hexsQ=="],
 
