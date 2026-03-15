@@ -169,6 +169,7 @@ const startHttp = async ({ port, issuerUrl, clients }: OAuthServerOptions) => {
   const oauthProvider = new InMemoryOAuthProvider(clients);
 
   const app = express();
+  app.set('trust proxy', true);
 
   const issuer = new URL(issuerUrl);
 
