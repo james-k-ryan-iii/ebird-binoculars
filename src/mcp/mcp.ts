@@ -212,29 +212,64 @@ const startHttp = async ({ port, issuerUrl, clients }: OAuthServerOptions) => {
     })
   );
 
-  // Set up the MCP server and transport
-  const mcpServer = new McpServer({
-    name: 'ebird-binoculars',
-    version: '1.0.0',
-  });
-  await configureMcpServer(mcpServer);
+  // Track active sessions: each MCP client gets its own transport + server
+  const sessions = new Map<string, StreamableHTTPServerTransport>();
 
-  const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: () => crypto.randomUUID(),
+  const bearerAuth = requireBearerAuth({
+    verifier: oauthProvider,
+    resourceMetadataUrl: new URL('/.well-known/oauth-protected-resource', issuer),
   });
-  await mcpServer.connect(transport);
 
   // Protect the MCP endpoint with OAuth bearer auth
   // Mounted at root because MCP clients (e.g. Claude) send requests to the
   // base URL they were configured with, not a sub-path.
-  app.use(
+  app.all(
     '/',
-    requireBearerAuth({
-      verifier: oauthProvider,
-      resourceMetadataUrl: new URL('/.well-known/oauth-protected-resource', issuer),
-    }),
+    bearerAuth,
     async (req, res) => {
+      const sessionId = req.headers['mcp-session-id'] as string | undefined;
+
+      // Existing session: route to its transport
+      if (sessionId && sessions.has(sessionId)) {
+        const transport = sessions.get(sessionId)!;
+        await transport.handleRequest(req, res);
+        return;
+      }
+
+      // Reject non-POST requests without a valid session (GET/DELETE need an existing session)
+      if (req.method !== 'POST') {
+        res.status(400).json({
+          jsonrpc: '2.0',
+          error: { code: -32000, message: 'Bad Request: No valid session' },
+          id: null,
+        });
+        return;
+      }
+
+      // New session: create a fresh transport + server for this client
+      const transport = new StreamableHTTPServerTransport({
+        sessionIdGenerator: () => crypto.randomUUID(),
+      });
+
+      transport.onclose = () => {
+        if (transport.sessionId) {
+          sessions.delete(transport.sessionId);
+        }
+      };
+
+      const mcpServer = new McpServer({
+        name: 'ebird-binoculars',
+        version: '1.0.0',
+      });
+      await configureMcpServer(mcpServer);
+      await mcpServer.connect(transport);
+
       await transport.handleRequest(req, res);
+
+      // After handling the initialize request, the transport has a session ID
+      if (transport.sessionId) {
+        sessions.set(transport.sessionId, transport);
+      }
     }
   );
 
