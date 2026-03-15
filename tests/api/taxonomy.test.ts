@@ -23,13 +23,14 @@ test('it gets taxonomy filtered by category', async () => {
 
   const taxa = await client.taxonomy().getTaxonomy({
     options: {
-      cat: ['spuh'],
-      species: ['spubin1'],
+      cat: ['species'],
+      species: ['cangoo'],
     },
   });
 
-  expect(taxa.length).toBeGreaterThan(0);
-  expect(taxa[0].category).toBe('spuh');
+  expect(taxa.length).toBe(1);
+  expect(taxa[0].speciesCode).toBe('cangoo');
+  expect(taxa[0].category).toBe('species');
 });
 
 test('it gets taxonomic groups for merlin', async () => {
