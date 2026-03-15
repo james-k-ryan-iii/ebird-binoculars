@@ -26,7 +26,7 @@ for (const { bunTarget, binary } of targets) {
   console.log(`Building ${bunTarget}...`);
   try {
     execSync(
-      `bun build --compile --target=${bunTarget} --outfile=${outFile} ${entryPoint}`,
+      `bun build --compile --minify --bytecode --target=${bunTarget} --outfile=${outFile} ${entryPoint}`,
       { stdio: "inherit" }
     );
     console.log(`  -> ${outFile}`);
