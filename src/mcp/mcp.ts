@@ -172,6 +172,29 @@ const startHttp = async ({ port, issuerUrl, clients }: OAuthServerOptions) => {
 
   const issuer = new URL(issuerUrl);
 
+  // Auto-allow localhost redirect URIs and log rejected ones
+  app.use('/authorize', express.urlencoded({ extended: false }));
+  app.use('/authorize', (req, res, next) => {
+    const params = req.method === 'POST' ? req.body : req.query;
+    const redirectUri = params?.redirect_uri;
+    const clientId = params?.client_id;
+
+    if (clientId && redirectUri) {
+      if (
+        redirectUri.startsWith('http://localhost') ||
+        redirectUri.startsWith('http://127.0.0.1')
+      ) {
+        oauthProvider.addRedirectUri(clientId, redirectUri);
+      } else if (!oauthProvider.hasRedirectUri(clientId, redirectUri)) {
+        console.error(
+          `Rejected unregistered redirect_uri "${redirectUri}" for client "${clientId}"`
+        );
+      }
+    }
+
+    next();
+  });
+
   // Mount the OAuth auth router (handles /.well-known/*, /authorize, /token, /revoke)
   app.use(
     mcpAuthRouter({

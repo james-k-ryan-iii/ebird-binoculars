@@ -59,6 +59,20 @@ export class InMemoryOAuthProvider implements OAuthServerProvider {
     }
   }
 
+  addRedirectUri(clientId: string, uri: string): void {
+    const client = this.clients.get(clientId);
+    if (client && !(client.redirect_uris as unknown as string[]).includes(uri)) {
+      (client.redirect_uris as unknown as string[]).push(uri);
+    }
+  }
+
+  hasRedirectUri(clientId: string, uri: string): boolean {
+    const client = this.clients.get(clientId);
+    return client
+      ? (client.redirect_uris as unknown as string[]).includes(uri)
+      : false;
+  }
+
   get clientsStore(): OAuthRegisteredClientsStore {
     return {
       getClient: (clientId: string) => this.clients.get(clientId),
