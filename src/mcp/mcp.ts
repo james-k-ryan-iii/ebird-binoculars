@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 
+import express from 'express';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { mcpAuthRouter } from '@modelcontextprotocol/sdk/server/auth/router.js';
+import { requireBearerAuth } from '@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js';
 import { z } from 'zod';
 
 import EbirdApi from '../api/ebird';
 import { getApiKey } from '../config';
+import { InMemoryOAuthProvider } from './auth/provider';
 
 const getApiClient = async () => {
   return new EbirdApi(await getApiKey());
@@ -119,7 +123,9 @@ const configureMcpServer = async (server: McpServer) => {
       }),
     },
     async ({ checklistId }) => {
-      const checklist = await api.product().getChecklist({ subId: checklistId });
+      const checklist = await api
+        .product()
+        .getChecklist({ subId: checklistId });
 
       return {
         content: [
@@ -144,48 +150,56 @@ const startStdio = async () => {
   await server.connect(transport);
 };
 
-const startHttp = async (port: number, validTokens: Set<string>) => {
-  if (validTokens.size === 0) {
-    throw new Error(
-      'No auth tokens provided. Supply --token and/or set MCP_AUTH_TOKENS.'
-    );
-  }
+interface OAuthServerOptions {
+  port: number;
+  issuerUrl: string;
+}
 
-  const server = new McpServer({ name: 'ebird-binoculars', version: '1.0.0' });
+const startHttp = async ({ port, issuerUrl }: OAuthServerOptions) => {
+  const oauthProvider = new InMemoryOAuthProvider();
 
-  await configureMcpServer(server);
+  const app = express();
 
-  const transport = new WebStandardStreamableHTTPServerTransport({
+  const issuer = new URL(issuerUrl);
+
+  // Mount the OAuth auth router (handles /.well-known/*, /authorize, /token, /register, /revoke)
+  app.use(
+    mcpAuthRouter({
+      provider: oauthProvider,
+      issuerUrl: issuer,
+      resourceServerUrl: new URL('/mcp', issuer),
+    })
+  );
+
+  // Set up the MCP server and transport
+  const mcpServer = new McpServer({
+    name: 'ebird-binoculars',
+    version: '1.0.0',
+  });
+  await configureMcpServer(mcpServer);
+
+  const transport = new StreamableHTTPServerTransport({
     sessionIdGenerator: () => crypto.randomUUID(),
   });
+  await mcpServer.connect(transport);
 
-  await server.connect(transport);
-
-  const httpServer = Bun.serve({
-    port,
-    async fetch(req: Request) {
-      const url = new URL(req.url);
-
-      if (url.pathname !== '/mcp') {
-        return new Response('Not Found', { status: 404 });
-      }
-
-      const authHeader = req.headers.get('Authorization');
-      const token = authHeader?.startsWith('Bearer ')
-        ? authHeader.slice(7)
-        : undefined;
-
-      if (!token || !validTokens.has(token)) {
-        return new Response('Unauthorized', { status: 401 });
-      }
-
-      return transport.handleRequest(req);
-    },
-  });
-
-  console.log(
-    `MCP server listening on http://localhost:${httpServer.port}/mcp`
+  // Protect the /mcp endpoint with OAuth bearer auth
+  app.use(
+    '/mcp',
+    requireBearerAuth({ verifier: oauthProvider }),
+    async (req, res) => {
+      await transport.handleRequest(req, res);
+    }
   );
+
+  app.listen(port, () => {
+    console.log(
+      `MCP server listening on ${issuerUrl}/mcp`
+    );
+    console.log(
+      `OAuth metadata at ${issuerUrl}/.well-known/oauth-authorization-server`
+    );
+  });
 };
 
 export const EBirdBinocularsMcpServer = {

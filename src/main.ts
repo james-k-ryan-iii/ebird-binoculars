@@ -28,27 +28,20 @@ mcp
 
 mcp
   .command('server')
-  .description('Start a networked MCP server over HTTP with token authentication')
-  .option('--token <token>', 'Bearer token for client authentication')
+  .description(
+    'Start a networked MCP server over HTTP with OAuth 2.0 authentication'
+  )
   .option('--port <number>', 'Port to listen on', '8080')
-  .action(async (opts: { token?: string; port: string }) => {
-    const tokens = new Set<string>();
+  .option(
+    '--issuer-url <url>',
+    'OAuth issuer URL (must be HTTPS in production, or localhost for dev)'
+  )
+  .action(async (opts: { port: string; issuerUrl?: string }) => {
+    const port = parseInt(opts.port, 10);
+    const issuerUrl =
+      opts.issuerUrl ?? `http://localhost:${port}`;
 
-    if (opts.token) {
-      tokens.add(opts.token);
-    }
-
-    const envTokens = process.env.MCP_AUTH_TOKENS;
-    if (envTokens) {
-      for (const t of envTokens.split(',')) {
-        const trimmed = t.trim();
-        if (trimmed) {
-          tokens.add(trimmed);
-        }
-      }
-    }
-
-    await EBirdBinocularsMcpServer.startHttp(parseInt(opts.port, 10), tokens);
+    await EBirdBinocularsMcpServer.startHttp({ port, issuerUrl });
   });
 
 program
