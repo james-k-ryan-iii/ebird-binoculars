@@ -76,10 +76,7 @@ export class InMemoryOAuthProvider implements OAuthServerProvider {
   get clientsStore(): OAuthRegisteredClientsStore {
     return {
       getClient: (clientId: string) => this.clients.get(clientId),
-      registerClient: (client: OAuthClientInformationFull) => {
-        this.clients.set(client.client_id, client);
-        return client;
-      },
+      // No registerClient — dynamic registration is intentionally disabled
     };
   }
 

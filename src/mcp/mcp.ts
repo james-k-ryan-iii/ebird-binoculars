@@ -227,7 +227,10 @@ const startHttp = async ({ port, issuerUrl, clients }: OAuthServerOptions) => {
   // Protect the /mcp endpoint with OAuth bearer auth
   app.use(
     '/mcp',
-    requireBearerAuth({ verifier: oauthProvider }),
+    requireBearerAuth({
+      verifier: oauthProvider,
+      resourceMetadataUrl: new URL('/.well-known/oauth-protected-resource/mcp', issuer),
+    }),
     async (req, res) => {
       await transport.handleRequest(req, res);
     }
