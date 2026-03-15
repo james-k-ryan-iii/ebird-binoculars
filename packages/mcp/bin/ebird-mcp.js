@@ -18,7 +18,7 @@ function getBinaryPath() {
     throw new Error(
       `No prebuilt binary found for ${platform()}-${arch()}.\n` +
       `Expected: ${binaryPath}\n\n` +
-      `Supported platforms: darwin-arm64, darwin-x64, linux-arm64, linux-x64, windows-x64`
+      `Supported platforms: darwin-arm64, darwin-x64, linux-x64, windows-x64`
     );
   }
 

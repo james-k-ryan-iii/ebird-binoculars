@@ -13,7 +13,6 @@ const entryPoint = join(mcpRoot, "src", "main.ts");
 const targets = [
   { bunTarget: "bun-darwin-arm64", binary: "ebird-mcp-darwin-arm64" },
   { bunTarget: "bun-darwin-x64", binary: "ebird-mcp-darwin-x64" },
-  { bunTarget: "bun-linux-arm64", binary: "ebird-mcp-linux-arm64" },
   { bunTarget: "bun-linux-x64", binary: "ebird-mcp-linux-x64" },
   { bunTarget: "bun-windows-x64", binary: "ebird-mcp-windows-x64.exe" },
 ];
