@@ -5,7 +5,7 @@ import { Command } from 'commander';
 import ora from 'ora';
 
 import EbirdApi from '@ebird-binoculars/client';
-import { setApiKey } from '@ebird-binoculars/client';
+import { setApiKey } from './config';
 import type { ClientCredentials } from './auth/provider';
 import { EBirdBinocularsMcpServer } from './mcp';
 

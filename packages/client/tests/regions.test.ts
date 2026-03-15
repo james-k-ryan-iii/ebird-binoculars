@@ -1,7 +1,12 @@
 import { expect, test } from 'bun:test';
 
 import EbirdApi from '../src/api/ebird';
-import { getApiKey } from '../src/config';
+
+const getApiKey = () => {
+  const key = process.env.EBIRD_API_KEY;
+  if (!key) throw new Error('EBIRD_API_KEY environment variable is required');
+  return key;
+};
 
 test('it fetches sub-regions', async () => {
   const client = new EbirdApi(await getApiKey());
