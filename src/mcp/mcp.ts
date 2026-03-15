@@ -208,7 +208,7 @@ const startHttp = async ({ port, issuerUrl, clients }: OAuthServerOptions) => {
     mcpAuthRouter({
       provider: oauthProvider,
       issuerUrl: issuer,
-      resourceServerUrl: new URL('/mcp', issuer),
+      resourceServerUrl: issuer,
     })
   );
 
@@ -224,12 +224,14 @@ const startHttp = async ({ port, issuerUrl, clients }: OAuthServerOptions) => {
   });
   await mcpServer.connect(transport);
 
-  // Protect the /mcp endpoint with OAuth bearer auth
+  // Protect the MCP endpoint with OAuth bearer auth
+  // Mounted at root because MCP clients (e.g. Claude) send requests to the
+  // base URL they were configured with, not a sub-path.
   app.use(
-    '/mcp',
+    '/',
     requireBearerAuth({
       verifier: oauthProvider,
-      resourceMetadataUrl: new URL('/.well-known/oauth-protected-resource/mcp', issuer),
+      resourceMetadataUrl: new URL('/.well-known/oauth-protected-resource', issuer),
     }),
     async (req, res) => {
       await transport.handleRequest(req, res);
@@ -238,7 +240,7 @@ const startHttp = async ({ port, issuerUrl, clients }: OAuthServerOptions) => {
 
   app.listen(port, () => {
     console.log(
-      `MCP server listening on ${issuerUrl}/mcp`
+      `MCP server listening on ${issuerUrl}`
     );
     console.log(
       `OAuth metadata at ${issuerUrl}/.well-known/oauth-authorization-server`
