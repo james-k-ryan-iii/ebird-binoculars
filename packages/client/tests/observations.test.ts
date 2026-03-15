@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import EbirdApi from '../src/api/ebird';
+import EbirdClient from '../src/api/ebird';
 
 const getApiKey = () => {
   const key = process.env.EBIRD_API_KEY;
@@ -14,7 +14,7 @@ const LATITUDE = 42.39;
 const SPECIES_CODE = 'rocpig';
 
 test('it gets recent regional observations', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const observations = await client
     .observations()
@@ -29,7 +29,7 @@ test('it gets recent regional observations', async () => {
 });
 
 test('it gets recent notable regional observations', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const observations = await client
     .observations()
@@ -44,7 +44,7 @@ test('it gets recent notable regional observations', async () => {
 });
 
 test('it gets recent regional species observations', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const observations = await client
     .observations()
@@ -60,7 +60,7 @@ test('it gets recent regional species observations', async () => {
 });
 
 test('it gets recent nearby observations', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const observations = await client.observations().getRecentNearbyObservations({
     lng: LONGITUDE,
@@ -74,7 +74,7 @@ test('it gets recent nearby observations', async () => {
 });
 
 test('it gets recent nearby species observations', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const observations = await client
     .observations()
@@ -91,7 +91,7 @@ test('it gets recent nearby species observations', async () => {
 });
 
 test('it gets nearest species observations', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const observations = await client
     .observations()
@@ -105,7 +105,7 @@ test('it gets nearest species observations', async () => {
 });
 
 test('it gets recent nearby notable observations', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const observations = await client
     .observations()
@@ -118,7 +118,7 @@ test('it gets recent nearby notable observations', async () => {
 });
 
 test('it gets historical observations on date', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const observations = await client
     .observations()

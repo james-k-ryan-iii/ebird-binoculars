@@ -5,7 +5,7 @@ import EBirdProductApi from './product';
 import EBirdRegionsApi from './regions';
 import EBirdTaxonomyApi from './taxonomy';
 
-export default class EbirdApi {
+export default class EbirdClient {
   private observationsApi: EbirdObservationsApi;
   private regionsApi: EBirdRegionsApi;
   private productApi: EBirdProductApi;

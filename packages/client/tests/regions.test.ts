@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import EbirdApi from '../src/api/ebird';
+import EbirdClient from '../src/api/ebird';
 
 const getApiKey = () => {
   const key = process.env.EBIRD_API_KEY;
@@ -9,7 +9,7 @@ const getApiKey = () => {
 };
 
 test('it fetches sub-regions', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const subRegions = await client.regions().getSubRegionList({
     regionType: 'country',
@@ -20,7 +20,7 @@ test('it fetches sub-regions', async () => {
 });
 
 test('it fetches region info', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const regionInfo = await client.regions().getRegionInfo({
     regionCode: 'US-MA',

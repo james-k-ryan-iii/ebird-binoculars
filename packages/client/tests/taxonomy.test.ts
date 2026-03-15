@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import EbirdApi from '../src/api/ebird';
+import EbirdClient from '../src/api/ebird';
 
 const getApiKey = () => {
   const key = process.env.EBIRD_API_KEY;
@@ -9,7 +9,7 @@ const getApiKey = () => {
 };
 
 test('it gets taxonomy filtered by species codes', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const taxa = await client.taxonomy().getTaxonomy({
     options: {
@@ -24,7 +24,7 @@ test('it gets taxonomy filtered by species codes', async () => {
 });
 
 test('it gets taxonomy filtered by category', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const taxa = await client.taxonomy().getTaxonomy({
     options: {
@@ -39,7 +39,7 @@ test('it gets taxonomy filtered by category', async () => {
 });
 
 test('it gets taxonomic groups for merlin', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const groups = await client.taxonomy().getTaxonomicGroups({
     speciesGrouping: 'merlin',
@@ -51,7 +51,7 @@ test('it gets taxonomic groups for merlin', async () => {
 });
 
 test('it gets taxonomic groups for ebird', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const groups = await client.taxonomy().getTaxonomicGroups({
     speciesGrouping: 'ebird',
@@ -62,7 +62,7 @@ test('it gets taxonomic groups for ebird', async () => {
 });
 
 test('it gets taxonomy forms for a species', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const forms = await client.taxonomy().getTaxonomyForms({
     speciesCode: 'cangoo',
@@ -73,7 +73,7 @@ test('it gets taxonomy forms for a species', async () => {
 });
 
 test('it gets taxonomy versions', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const versions = await client.taxonomy().getTaxonomyVersions();
 

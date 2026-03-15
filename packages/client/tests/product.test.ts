@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import EbirdApi from '../src/api/ebird';
+import EbirdClient from '../src/api/ebird';
 
 const getApiKey = () => {
   const key = process.env.EBIRD_API_KEY;
@@ -11,7 +11,7 @@ const getApiKey = () => {
 const REGION_CODE = 'US-MA';
 
 test('it gets the species list for a region', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const speciesList = await client.product().getSpeciesList({
     regionCode: REGION_CODE,
@@ -21,7 +21,7 @@ test('it gets the species list for a region', async () => {
 });
 
 test('it gets regional statistics on a date', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const stats = await client.product().getRegionalStatisticsOnDate({
     regionCode: REGION_CODE,
@@ -35,7 +35,7 @@ test('it gets regional statistics on a date', async () => {
 }, 30_000);
 
 test('it gets checklist feed on a date', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const checklists = await client.product().getChecklistFeedOnDate({
     regionCode: REGION_CODE,
@@ -52,7 +52,7 @@ test('it gets checklist feed on a date', async () => {
 });
 
 test('it gets recent checklists', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const checklists = await client.product().getRecentChecklists({
     regionCode: REGION_CODE,
@@ -63,7 +63,7 @@ test('it gets recent checklists', async () => {
 });
 
 test('it gets a checklist by subId', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const recentChecklists = await client.product().getRecentChecklists({
     regionCode: REGION_CODE,
@@ -78,7 +78,7 @@ test('it gets a checklist by subId', async () => {
 });
 
 test('it gets the top 100 birders', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const top100 = await client.product().getTop100({
     regionCode: REGION_CODE,

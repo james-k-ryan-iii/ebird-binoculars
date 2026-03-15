@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import EbirdApi from '../src/api/ebird';
+import EbirdClient from '../src/api/ebird';
 
 const getApiKey = () => {
   const key = process.env.EBIRD_API_KEY;
@@ -9,7 +9,7 @@ const getApiKey = () => {
 };
 
 test('it fetches regional hotspots', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const hotspots = await client.hotspots().getRegionalHotspots({
     regionCode: 'US-MA',
@@ -21,7 +21,7 @@ test('it fetches regional hotspots', async () => {
 });
 
 test('it fetches nearby hotspots', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const hotspots = await client.hotspots().getNearbyHotspots({
     lat: 42.36,
@@ -34,7 +34,7 @@ test('it fetches nearby hotspots', async () => {
 });
 
 test('it fetches hotspot info', async () => {
-  const client = new EbirdApi(await getApiKey());
+  const client = new EbirdClient(await getApiKey());
 
   const hotspots = await client.hotspots().getRegionalHotspots({
     regionCode: 'US-MA',

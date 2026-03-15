@@ -4,7 +4,7 @@ import { password } from '@inquirer/prompts';
 import { Command } from 'commander';
 import ora from 'ora';
 
-import EbirdApi from '@ebird-binoculars/client';
+import EbirdClient from '@ebird-binoculars/client';
 import { setApiKey } from './config';
 import type { ClientCredentials } from './auth/provider';
 import { EBirdBinocularsMcpServer } from './mcp';
@@ -90,7 +90,7 @@ program
 
     const spinner = ora('Verifying eBird API access...').start();
 
-    const api = new EbirdApi(apiKey);
+    const api = new EbirdClient(apiKey);
 
     try {
       await api.regions().getSubRegionList({
