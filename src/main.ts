@@ -7,6 +7,7 @@ import ora from 'ora';
 import EbirdApi from './api/ebird';
 import { setApiKey } from './config';
 import { EBirdBinocularsMcpServer } from './mcp/mcp';
+import type { ClientCredentials } from './mcp/auth/provider';
 
 const program = new Command();
 
@@ -28,28 +29,59 @@ mcp
 
 mcp
   .command('server')
-  .description('Start a networked MCP server over HTTP with token authentication')
-  .option('--token <token>', 'Bearer token for client authentication')
+  .description(
+    'Start a networked MCP server over HTTP with OAuth 2.0 authentication'
+  )
   .option('--port <number>', 'Port to listen on', '8080')
-  .action(async (opts: { token?: string; port: string }) => {
-    const tokens = new Set<string>();
+  .option(
+    '--issuer-url <url>',
+    'OAuth issuer URL (must be HTTPS in production, or localhost for dev)'
+  )
+  .option('--client-id <id>', 'OAuth client ID')
+  .option('--client-secret <secret>', 'OAuth client secret')
+  .action(
+    async (opts: {
+      port: string;
+      issuerUrl?: string;
+      clientId?: string;
+      clientSecret?: string;
+    }) => {
+      const port = parseInt(opts.port, 10);
+      const issuerUrl = opts.issuerUrl ?? `http://localhost:${port}`;
 
-    if (opts.token) {
-      tokens.add(opts.token);
-    }
+      const clients: ClientCredentials[] = [];
 
-    const envTokens = process.env.MCP_AUTH_TOKENS;
-    if (envTokens) {
-      for (const t of envTokens.split(',')) {
-        const trimmed = t.trim();
-        if (trimmed) {
-          tokens.add(trimmed);
+      // Add client from CLI flags
+      if (opts.clientId && opts.clientSecret) {
+        clients.push({
+          clientId: opts.clientId,
+          clientSecret: opts.clientSecret,
+        });
+      } else if (opts.clientId || opts.clientSecret) {
+        throw new Error('Both --client-id and --client-secret must be provided together');
+      }
+
+      // Add clients from MCP_OAUTH_CLIENTS env var (format: "id:secret,id:secret")
+      const envClients = process.env.MCP_OAUTH_CLIENTS;
+      if (envClients) {
+        for (const entry of envClients.split(',')) {
+          const separatorIndex = entry.indexOf(':');
+          if (separatorIndex === -1) {
+            throw new Error(
+              `Invalid MCP_OAUTH_CLIENTS entry: "${entry}". Expected format: "client_id:client_secret"`
+            );
+          }
+          const clientId = entry.slice(0, separatorIndex).trim();
+          const clientSecret = entry.slice(separatorIndex + 1).trim();
+          if (clientId && clientSecret) {
+            clients.push({ clientId, clientSecret });
+          }
         }
       }
-    }
 
-    await EBirdBinocularsMcpServer.startHttp(parseInt(opts.port, 10), tokens);
-  });
+      await EBirdBinocularsMcpServer.startHttp({ port, issuerUrl, clients });
+    }
+  );
 
 program
   .command('auth')
