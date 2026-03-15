@@ -60,7 +60,7 @@ test('it gets taxonomy forms for a species', async () => {
   const client = new EbirdApi(await getApiKey());
 
   const forms = await client.taxonomy().getTaxonomyForms({
-    speciesCode: 'barswa',
+    speciesCode: 'cangoo',
   });
 
   expect(forms.length).toBeGreaterThan(0);
