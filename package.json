@@ -3,15 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "description": "",
-  "main": "dist/main.js",
-  "bin": {
-    "ebird-mcp": "./dist/main.js"
-  },
+  "main": "packages/mcp/dist/index.js",
   "workspaces": ["packages/*"],
   "scripts": {
     "test": "bun test --recursive",
     "start": "bun run --filter @ebird-binoculars/mcp start",
-    "build": "bun run --filter @ebird-binoculars/client build && bun run --filter @ebird-binoculars/mcp build"
+    "build": "bun run --filter @ebird-binoculars/client build && bun run --filter @ebird-binoculars/mcp build",
+    "build:platforms": "bun run --filter @ebird-binoculars/mcp build:platforms"
   },
   "keywords": [],
   "author": "",

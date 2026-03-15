@@ -1,19 +1,28 @@
 {
   "name": "@ebird-binoculars/mcp",
   "version": "1.0.0",
-  "main": "src/index.ts",
-  "types": "src/index.ts",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "ebird-mcp": "bin/ebird-mcp.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "binaries",
+    "dist"
+  ],
   "scripts": {
     "start": "bun run src/main.ts",
-    "build": "bun build --compile --outfile=../../dist/ebird-mcp --target=bun src/main.ts"
-  },
-  "dependencies": {
-    "@ebird-binoculars/client": "workspace:*",
-    "@inquirer/prompts": "^8.3.0",
-    "@modelcontextprotocol/sdk": "^1.27.1",
-    "commander": "^14.0.3",
-    "express": "^5.2.1",
-    "ora": "^9.3.0",
-    "zod": "^4.3.6"
+    "build": "bun build --target=bun --outdir=dist --entry-naming=[name].js src/main.ts src/index.ts",
+    "build:platforms": "node scripts/build-platforms.js",
+    "prepublishOnly": "npm run build && npm run build:platforms"
   }
 }
