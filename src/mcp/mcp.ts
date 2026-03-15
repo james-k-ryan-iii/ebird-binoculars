@@ -2,6 +2,7 @@
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { z } from 'zod';
 
 import EbirdApi from '../api/ebird';
@@ -133,7 +134,7 @@ const configureMcpServer = async (server: McpServer) => {
   );
 };
 
-const start = async () => {
+const startStdio = async () => {
   const server = new McpServer({ name: 'ebird-binoculars', version: '1.0.0' });
 
   await configureMcpServer(server);
@@ -143,6 +144,41 @@ const start = async () => {
   await server.connect(transport);
 };
 
+const startHttp = async (port: number, authToken: string) => {
+  const server = new McpServer({ name: 'ebird-binoculars', version: '1.0.0' });
+
+  await configureMcpServer(server);
+
+  const transport = new WebStandardStreamableHTTPServerTransport({
+    sessionIdGenerator: () => crypto.randomUUID(),
+  });
+
+  await server.connect(transport);
+
+  const httpServer = Bun.serve({
+    port,
+    async fetch(req: Request) {
+      const url = new URL(req.url);
+
+      if (url.pathname !== '/mcp') {
+        return new Response('Not Found', { status: 404 });
+      }
+
+      const authHeader = req.headers.get('Authorization');
+      if (authHeader !== `Bearer ${authToken}`) {
+        return new Response('Unauthorized', { status: 401 });
+      }
+
+      return transport.handleRequest(req);
+    },
+  });
+
+  console.log(
+    `MCP server listening on http://localhost:${httpServer.port}/mcp`
+  );
+};
+
 export const EBirdBinocularsMcpServer = {
-  start,
+  start: startStdio,
+  startHttp,
 };

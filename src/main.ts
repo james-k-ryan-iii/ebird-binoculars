@@ -17,9 +17,18 @@ program
 
 program
   .command('mcp')
-  .description('Start local MCP server for AI agent use')
+  .description('Start local MCP server for AI agent use (STDIO)')
   .action(async () => {
     await EBirdBinocularsMcpServer.start();
+  });
+
+program
+  .command('serve')
+  .description('Start a networked MCP server over HTTP with token authentication')
+  .requiredOption('--token <token>', 'Bearer token required for client authentication')
+  .option('--port <number>', 'Port to listen on', '8080')
+  .action(async (opts: { token: string; port: string }) => {
+    await EBirdBinocularsMcpServer.startHttp(parseInt(opts.port, 10), opts.token);
   });
 
 program
