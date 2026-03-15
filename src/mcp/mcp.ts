@@ -144,7 +144,13 @@ const startStdio = async () => {
   await server.connect(transport);
 };
 
-const startHttp = async (port: number, authToken: string) => {
+const startHttp = async (port: number, validTokens: Set<string>) => {
+  if (validTokens.size === 0) {
+    throw new Error(
+      'No auth tokens provided. Supply --token and/or set MCP_AUTH_TOKENS.'
+    );
+  }
+
   const server = new McpServer({ name: 'ebird-binoculars', version: '1.0.0' });
 
   await configureMcpServer(server);
@@ -165,7 +171,11 @@ const startHttp = async (port: number, authToken: string) => {
       }
 
       const authHeader = req.headers.get('Authorization');
-      if (authHeader !== `Bearer ${authToken}`) {
+      const token = authHeader?.startsWith('Bearer ')
+        ? authHeader.slice(7)
+        : undefined;
+
+      if (!token || !validTokens.has(token)) {
         return new Response('Unauthorized', { status: 401 });
       }
 
