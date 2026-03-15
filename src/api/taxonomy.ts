@@ -54,7 +54,7 @@ export default class EBirdTaxonomyApi {
   async getTaxonomyForms(
     request: GetTaxonomyFormsRequest
   ): Promise<string[]> {
-    const url = `${TAXONOMY_BASE_URL}/forms/${request.speciesCode}`;
+    const url = `https://api.ebird.org/v2/ref/taxon/forms/${request.speciesCode}`;
 
     const response = await fetchAndCheck(url, {
       headers: getAuthHeaders(this.apiKey),
