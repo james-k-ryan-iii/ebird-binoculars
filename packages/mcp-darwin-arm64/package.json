@@ -1,0 +1,9 @@
+{
+  "name": "@ebird-binoculars/mcp-darwin-arm64",
+  "version": "1.0.0",
+  "description": "eBird Binoculars MCP server binary for macOS ARM64",
+  "os": ["darwin"],
+  "cpu": ["arm64"],
+  "files": ["bin"],
+  "license": "ISC"
+}

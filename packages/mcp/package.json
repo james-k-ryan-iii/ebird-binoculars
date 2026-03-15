@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "ebird-mcp": "dist/main.js"
+    "ebird-mcp": "bin/ebird-mcp.js"
   },
   "exports": {
     ".": {
@@ -15,21 +15,20 @@
     }
   },
   "files": [
+    "bin",
     "dist"
   ],
   "scripts": {
     "start": "bun run src/main.ts",
     "build": "bun build --target=bun --outdir=dist --entry-naming=[name].js src/main.ts src/index.ts",
-    "build:compile": "bun build --compile --outfile=../../dist/ebird-mcp --target=bun src/main.ts",
+    "build:platforms": "node scripts/build-platforms.js",
     "prepublishOnly": "npm run build"
   },
-  "dependencies": {
-    "@ebird-binoculars/client": "workspace:*",
-    "@inquirer/prompts": "^8.3.0",
-    "@modelcontextprotocol/sdk": "^1.27.1",
-    "commander": "^14.0.3",
-    "express": "^5.2.1",
-    "ora": "^9.3.0",
-    "zod": "^4.3.6"
+  "optionalDependencies": {
+    "@ebird-binoculars/mcp-darwin-arm64": "1.0.0",
+    "@ebird-binoculars/mcp-darwin-x64": "1.0.0",
+    "@ebird-binoculars/mcp-linux-arm64": "1.0.0",
+    "@ebird-binoculars/mcp-linux-x64": "1.0.0",
+    "@ebird-binoculars/mcp-windows-x64": "1.0.0"
   }
 }

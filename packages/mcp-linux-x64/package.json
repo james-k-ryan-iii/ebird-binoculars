@@ -1,0 +1,9 @@
+{
+  "name": "@ebird-binoculars/mcp-linux-x64",
+  "version": "1.0.0",
+  "description": "eBird Binoculars MCP server binary for Linux x64",
+  "os": ["linux"],
+  "cpu": ["x64"],
+  "files": ["bin"],
+  "license": "ISC"
+}

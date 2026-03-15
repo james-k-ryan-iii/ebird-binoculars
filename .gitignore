@@ -2,4 +2,7 @@ node_modules
 .parcel-cache
 dist
 
+# Compiled platform binaries (built via build:platforms)
+packages/mcp-*/bin/
+
 .env

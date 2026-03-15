@@ -8,7 +8,8 @@
   "scripts": {
     "test": "bun test --recursive",
     "start": "bun run --filter @ebird-binoculars/mcp start",
-    "build": "bun run --filter @ebird-binoculars/client build && bun run --filter @ebird-binoculars/mcp build"
+    "build": "bun run --filter @ebird-binoculars/client build && bun run --filter @ebird-binoculars/mcp build",
+    "build:platforms": "bun run --filter @ebird-binoculars/mcp build:platforms"
   },
   "keywords": [],
   "author": "",
