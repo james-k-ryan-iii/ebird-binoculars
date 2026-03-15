@@ -3,10 +3,17 @@
   "version": "1.0.0",
   "main": "src/index.ts",
   "types": "src/index.ts",
+  "scripts": {
+    "start": "bun run src/main.ts",
+    "build": "bun build --compile --outfile=../../dist/ebinocs --target=bun src/main.ts"
+  },
   "dependencies": {
     "@ebird-binoculars/client": "workspace:*",
+    "@inquirer/prompts": "^8.3.0",
     "@modelcontextprotocol/sdk": "^1.27.1",
+    "commander": "^14.0.3",
     "express": "^5.2.1",
+    "ora": "^9.3.0",
     "zod": "^4.3.6"
   }
 }

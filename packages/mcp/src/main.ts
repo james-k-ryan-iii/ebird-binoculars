@@ -6,8 +6,8 @@ import ora from 'ora';
 
 import EbirdApi from '@ebird-binoculars/client';
 import { setApiKey } from '@ebird-binoculars/client';
-import { EBirdBinocularsMcpServer } from '@ebird-binoculars/mcp';
-import type { ClientCredentials } from '@ebird-binoculars/mcp';
+import type { ClientCredentials } from './auth/provider';
+import { EBirdBinocularsMcpServer } from './mcp';
 
 const program = new Command();
 

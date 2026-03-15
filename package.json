@@ -10,8 +10,8 @@
   "workspaces": ["packages/*"],
   "scripts": {
     "test": "bun test --recursive",
-    "start": "bun run src/main.ts",
-    "build": "bun build --compile --outfile=dist/ebinocs --target=bun src/main.ts"
+    "start": "bun run --filter @ebird-binoculars/mcp start",
+    "build": "bun run --filter @ebird-binoculars/mcp build"
   },
   "keywords": [],
   "author": "",
@@ -28,16 +28,13 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.1"
   },
-  "source": "src/main.ts",
+  "source": "packages/mcp/src/main.ts",
   "lint-staged": {
     "*.js": "eslint --cache --fix",
     "*.{js,css,md}": "prettier --write"
   },
   "dependencies": {
     "@ebird-binoculars/client": "workspace:*",
-    "@ebird-binoculars/mcp": "workspace:*",
-    "@inquirer/prompts": "^8.3.0",
-    "commander": "^14.0.3",
-    "ora": "^9.3.0"
+    "@ebird-binoculars/mcp": "workspace:*"
   }
 }
