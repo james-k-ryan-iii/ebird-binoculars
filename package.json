@@ -5,7 +5,7 @@
   "description": "",
   "main": "dist/main.js",
   "bin": {
-    "ebinocs": "./dist/main.js"
+    "ebird-mcp": "./dist/main.js"
   },
   "workspaces": ["packages/*"],
   "scripts": {

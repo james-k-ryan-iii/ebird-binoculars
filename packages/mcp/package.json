@@ -5,7 +5,7 @@
   "types": "src/index.ts",
   "scripts": {
     "start": "bun run src/main.ts",
-    "build": "bun build --compile --outfile=../../dist/ebinocs --target=bun src/main.ts"
+    "build": "bun build --compile --outfile=../../dist/ebird-mcp --target=bun src/main.ts"
   },
   "dependencies": {
     "@ebird-binoculars/client": "workspace:*",
