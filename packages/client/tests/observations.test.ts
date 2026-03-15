@@ -1,12 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import EbirdClient from '../src/api/ebird';
-
-const getApiKey = () => {
-  const key = process.env.EBIRD_API_KEY;
-  if (!key) throw new Error('EBIRD_API_KEY environment variable is required');
-  return key;
-};
+import { getApiKey } from './test-config';
 
 const REGION_CODE = 'US-MA';
 const LONGITUDE = -71.12;
