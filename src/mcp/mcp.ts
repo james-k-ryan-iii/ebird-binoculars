@@ -10,7 +10,10 @@ import { z } from 'zod';
 
 import EbirdApi from '../api/ebird';
 import { getApiKey } from '../config';
-import { InMemoryOAuthProvider } from './auth/provider';
+import {
+  InMemoryOAuthProvider,
+  type ClientCredentials,
+} from './auth/provider';
 
 const getApiClient = async () => {
   return new EbirdApi(await getApiKey());
@@ -153,16 +156,23 @@ const startStdio = async () => {
 interface OAuthServerOptions {
   port: number;
   issuerUrl: string;
+  clients: ClientCredentials[];
 }
 
-const startHttp = async ({ port, issuerUrl }: OAuthServerOptions) => {
-  const oauthProvider = new InMemoryOAuthProvider();
+const startHttp = async ({ port, issuerUrl, clients }: OAuthServerOptions) => {
+  if (clients.length === 0) {
+    throw new Error(
+      'No OAuth clients configured. Supply --client-id/--client-secret and/or set MCP_OAUTH_CLIENTS.'
+    );
+  }
+
+  const oauthProvider = new InMemoryOAuthProvider(clients);
 
   const app = express();
 
   const issuer = new URL(issuerUrl);
 
-  // Mount the OAuth auth router (handles /.well-known/*, /authorize, /token, /register, /revoke)
+  // Mount the OAuth auth router (handles /.well-known/*, /authorize, /token, /revoke)
   app.use(
     mcpAuthRouter({
       provider: oauthProvider,

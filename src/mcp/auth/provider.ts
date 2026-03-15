@@ -30,9 +30,15 @@ interface StoredToken {
   refreshToken?: string;
 }
 
+export interface ClientCredentials {
+  clientId: string;
+  clientSecret: string;
+  redirectUris?: string[];
+}
+
 /**
- * In-memory OAuth provider implementing the full authorization code flow with PKCE.
- * Supports dynamic client registration for Claude's auto-registration.
+ * In-memory OAuth provider implementing the authorization code flow with PKCE.
+ * Uses pre-configured client credentials (no dynamic client registration).
  */
 export class InMemoryOAuthProvider implements OAuthServerProvider {
   private clients = new Map<string, OAuthClientInformationFull>();
@@ -40,24 +46,23 @@ export class InMemoryOAuthProvider implements OAuthServerProvider {
   private accessTokens = new Map<string, StoredToken>();
   private refreshTokens = new Map<string, StoredToken>();
 
+  constructor(clients: ClientCredentials[]) {
+    for (const { clientId, clientSecret, redirectUris } of clients) {
+      this.clients.set(clientId, {
+        client_id: clientId,
+        client_secret: clientSecret,
+        client_id_issued_at: Math.floor(Date.now() / 1000),
+        // The SDK's authorize handler uses Array.includes() with a string,
+        // so redirect_uris must be stored as strings despite the URL[] type.
+        redirect_uris: (redirectUris ?? ['http://localhost']) as unknown as URL[],
+      });
+    }
+  }
+
   get clientsStore(): OAuthRegisteredClientsStore {
     return {
       getClient: (clientId: string) => this.clients.get(clientId),
-      registerClient: (
-        clientData: Omit<
-          OAuthClientInformationFull,
-          'client_id' | 'client_id_issued_at'
-        >
-      ) => {
-        const clientId = crypto.randomUUID();
-        const client: OAuthClientInformationFull = {
-          ...clientData,
-          client_id: clientId,
-          client_id_issued_at: Math.floor(Date.now() / 1000),
-        };
-        this.clients.set(clientId, client);
-        return client;
-      },
+      // No registerClient — dynamic registration is intentionally disabled
     };
   }
 
