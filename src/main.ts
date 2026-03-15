@@ -4,10 +4,10 @@ import { password } from '@inquirer/prompts';
 import { Command } from 'commander';
 import ora from 'ora';
 
-import EbirdApi from './api/ebird';
-import { setApiKey } from './config';
-import { EBirdBinocularsMcpServer } from './mcp/mcp';
-import type { ClientCredentials } from './mcp/auth/provider';
+import EbirdApi from '@ebird-binoculars/client';
+import { setApiKey } from '@ebird-binoculars/client';
+import { EBirdBinocularsMcpServer } from '@ebird-binoculars/mcp';
+import type { ClientCredentials } from '@ebird-binoculars/mcp';
 
 const program = new Command();
 

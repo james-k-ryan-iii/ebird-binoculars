@@ -16,6 +16,6 @@ jobs:
 
       - run: bun install
 
-      - run: bun test
+      - run: bun test --recursive
         env:
           EBIRD_API_KEY: ${{ secrets.EBIRD_API_KEY }}

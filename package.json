@@ -1,13 +1,15 @@
 {
   "name": "ebird-binoculars",
   "version": "1.0.0",
+  "private": true,
   "description": "",
   "main": "dist/main.js",
   "bin": {
     "ebinocs": "./dist/main.js"
   },
+  "workspaces": ["packages/*"],
   "scripts": {
-    "test": "bun test",
+    "test": "bun test --recursive",
     "start": "bun run src/main.ts",
     "build": "bun build --compile --outfile=dist/ebinocs --target=bun src/main.ts"
   },
@@ -32,11 +34,10 @@
     "*.{js,css,md}": "prettier --write"
   },
   "dependencies": {
+    "@ebird-binoculars/client": "workspace:*",
+    "@ebird-binoculars/mcp": "workspace:*",
     "@inquirer/prompts": "^8.3.0",
-    "@modelcontextprotocol/sdk": "^1.27.1",
     "commander": "^14.0.3",
-    "express": "^5.2.1",
-    "ora": "^9.3.0",
-    "zod": "^4.3.6"
+    "ora": "^9.3.0"
   }
 }

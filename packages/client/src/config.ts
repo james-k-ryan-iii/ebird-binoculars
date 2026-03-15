@@ -1,6 +1,4 @@
 import { secrets } from 'bun';
-import { env } from 'node:process';
-import { en } from 'zod/locales';
 
 const APPLICATION_NAME = 'com.ebird.binoculars;';
 const KEY_NAME = 'ebird.api.key';
