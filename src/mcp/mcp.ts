@@ -80,76 +80,46 @@ const configureMcpServer = async (server: McpServer) => {
     {
       title: 'Get Historic Bird Observations on Date',
       description:
-        'Given an eBird region code and a year, month and day, list all the species observed on that date',
+        'List all species observed on a given date. Specify either a regionCode (e.g. "US-MA") or a lat/lng pair to search by geographic location.',
       inputSchema: z.object({
-        regionCode: z.string(),
-        year: z.number('Year of the observations, in YYYY format (e.g. 1992)'),
-        month: z.number('Month of the observation, in range 1-12'),
-        day: z.number('Day of the month of the observation'),
-        maxResults: z
-          .number('Maximum number of results to return, in 1-10,000')
+        regionCode: z
+          .string('eBird region code (e.g. "US-MA"). Provide this or lat/lng, not both')
           .optional(),
-      }),
-    },
-    async ({ regionCode, year, month, day, maxResults }) => {
-      const observations = await api
-        .observations()
-        .getHistoricObservationsOnDate({
-          regionCode,
-          year,
-          month,
-          day,
-          options: {
-            maxResults,
-          },
-        });
-
-      return {
-        content: [
-          {
-            type: 'text',
-            text: JSON.stringify({ observations }),
-          },
-        ],
-        structuredContent: { observations },
-      };
-    }
-  );
-
-  server.registerTool(
-    'get_historic_observations_by_location',
-    {
-      title: 'Get Historic Bird Observations by Geographic Location',
-      description:
-        'Given a latitude, longitude, and a date (year, month, day), list all the species observed on that date near that location',
-      inputSchema: z.object({
-        lat: z.number('Latitude of the location, in decimal degrees'),
-        lng: z.number('Longitude of the location, in decimal degrees'),
+        lat: z
+          .number('Latitude in decimal degrees. Use with lng instead of regionCode')
+          .optional(),
+        lng: z
+          .number('Longitude in decimal degrees. Use with lat instead of regionCode')
+          .optional(),
         year: z.number('Year of the observations, in YYYY format (e.g. 1992)'),
         month: z.number('Month of the observation, in range 1-12'),
         day: z.number('Day of the month of the observation'),
         dist: z
-          .number('Search radius in kilometers, from 0 to 50. Defaults to 25')
+          .number(
+            'Search radius in kilometers, from 0 to 50. Defaults to 25. Only used with lat/lng'
+          )
           .optional(),
         maxResults: z
           .number('Maximum number of results to return, in 1-10,000')
           .optional(),
       }),
     },
-    async ({ lat, lng, year, month, day, dist, maxResults }) => {
+    async ({ regionCode, lat, lng, year, month, day, dist, maxResults }) => {
+      const request =
+        regionCode != null
+          ? { regionCode, year, month, day, options: { maxResults } }
+          : {
+              lat: lat!,
+              lng: lng!,
+              year,
+              month,
+              day,
+              options: { dist, maxResults },
+            };
+
       const observations = await api
         .observations()
-        .getHistoricGeoObservationsOnDate({
-          lat,
-          lng,
-          year,
-          month,
-          day,
-          options: {
-            dist,
-            maxResults,
-          },
-        });
+        .getHistoricObservationsOnDate(request);
 
       return {
         content: [

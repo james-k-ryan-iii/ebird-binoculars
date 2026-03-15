@@ -112,12 +112,12 @@ test('it gets recent nearby notable observations', async () => {
   expect(observations.length).toBeGreaterThan(0);
 });
 
-test('it gets historical observations by geographic location', async () => {
+test('it gets historical observations on date by location', async () => {
   const client = new EbirdApi(await getApiKey());
 
   const observations = await client
     .observations()
-    .getHistoricGeoObservationsOnDate({
+    .getHistoricObservationsOnDate({
       lat: LATITUDE,
       lng: LONGITUDE,
       year: 2026,
@@ -131,7 +131,7 @@ test('it gets historical observations by geographic location', async () => {
   expect(observations.length).toBeGreaterThan(0);
 }, 30_000);
 
-test('it gets historical observations on date', async () => {
+test('it gets historical observations on date by region', async () => {
   const client = new EbirdApi(await getApiKey());
 
   const observations = await client

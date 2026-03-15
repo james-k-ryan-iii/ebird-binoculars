@@ -1,5 +1,4 @@
 import { Observation } from '../models/observations/Observation';
-import { GetHistoricGeoObservationsOnDateRequest } from '../models/observations/requests/GetHistoricGeoObservationsOnDateRequest';
 import { GetHistoricObservationsOnDateRequest } from '../models/observations/requests/GetHistoricObservationsOnDateRequest';
 import { GetNearestSpeciesObservationsRequest } from '../models/observations/requests/GetNearestSpeciesObservationsRequest';
 import { GetRecentNotableRegionalObservationsRequest } from '../models/observations/requests/GetNotableRecentRegionalObservationsRequest';
@@ -124,28 +123,21 @@ export default class EbirdObservationsApi {
     return await response.json();
   }
 
-  async getHistoricGeoObservationsOnDate(
-    request: GetHistoricGeoObservationsOnDateRequest
-  ): Promise<Observation[]> {
-    const fullQueryParams = {
-      lat: request.lat,
-      lng: request.lng,
-      ...(request.options || {}),
-    };
-
-    const route = `${OBSERVATIONS_URL_ROOT}/geo/historic/${request.year}/${request.month}/${request.day}${optionify(fullQueryParams)}`;
-
-    const response = await fetchAndCheck(route, {
-      headers: getAuthHeaders(this.apiKey),
-    });
-
-    return await response.json();
-  }
-
   async getHistoricObservationsOnDate(
     request: GetHistoricObservationsOnDateRequest
   ): Promise<Observation[]> {
-    const route = `${OBSERVATIONS_URL_ROOT}/${request.regionCode}/historic/${request.year}/${request.month}/${request.day}${optionify(request.options || {})}`;
+    let route: string;
+
+    if ('regionCode' in request) {
+      route = `${OBSERVATIONS_URL_ROOT}/${request.regionCode}/historic/${request.year}/${request.month}/${request.day}${optionify(request.options || {})}`;
+    } else {
+      const fullQueryParams = {
+        lat: request.lat,
+        lng: request.lng,
+        ...(request.options || {}),
+      };
+      route = `${OBSERVATIONS_URL_ROOT}/geo/historic/${request.year}/${request.month}/${request.day}${optionify(fullQueryParams)}`;
+    }
 
     const response = await fetchAndCheck(route, {
       headers: getAuthHeaders(this.apiKey),
