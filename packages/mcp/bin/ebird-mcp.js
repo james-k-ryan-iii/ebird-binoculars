@@ -1,24 +1,24 @@
 #!/usr/bin/env node
 
-import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
-import { arch, platform } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { arch, platform } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const binariesDir = join(__dirname, "..", "binaries");
+const binariesDir = join(__dirname, '..', 'binaries');
 
 function getBinaryPath() {
-  const ext = platform() === "win32" ? ".exe" : "";
+  const ext = platform() === 'win32' ? '.exe' : '';
   const binaryName = `ebird-mcp-${platform()}-${arch()}${ext}`;
   const binaryPath = join(binariesDir, binaryName);
 
   if (!existsSync(binaryPath)) {
     throw new Error(
       `No prebuilt binary found for ${platform()}-${arch()}.\n` +
-      `Expected: ${binaryPath}\n\n` +
-      `Supported platforms: darwin-arm64, darwin-x64, linux-x64, windows-x64`
+        `Expected: ${binaryPath}\n\n` +
+        `Supported platforms: darwin-arm64, darwin-x64, linux-x64, windows-x64`
     );
   }
 
@@ -27,7 +27,7 @@ function getBinaryPath() {
 
 try {
   execFileSync(getBinaryPath(), process.argv.slice(2), {
-    stdio: "inherit",
+    stdio: 'inherit',
   });
 } catch (e) {
   if (e.status !== undefined) {
