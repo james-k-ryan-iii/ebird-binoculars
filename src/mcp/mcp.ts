@@ -117,6 +117,53 @@ const configureMcpServer = async (server: McpServer) => {
   );
 
   server.registerTool(
+    'get_historic_observations_by_location',
+    {
+      title: 'Get Historic Bird Observations by Geographic Location',
+      description:
+        'Given a latitude, longitude, and a date (year, month, day), list all the species observed on that date near that location',
+      inputSchema: z.object({
+        lat: z.number('Latitude of the location, in decimal degrees'),
+        lng: z.number('Longitude of the location, in decimal degrees'),
+        year: z.number('Year of the observations, in YYYY format (e.g. 1992)'),
+        month: z.number('Month of the observation, in range 1-12'),
+        day: z.number('Day of the month of the observation'),
+        dist: z
+          .number('Search radius in kilometers, from 0 to 50. Defaults to 25')
+          .optional(),
+        maxResults: z
+          .number('Maximum number of results to return, in 1-10,000')
+          .optional(),
+      }),
+    },
+    async ({ lat, lng, year, month, day, dist, maxResults }) => {
+      const observations = await api
+        .observations()
+        .getHistoricGeoObservationsOnDate({
+          lat,
+          lng,
+          year,
+          month,
+          day,
+          options: {
+            dist,
+            maxResults,
+          },
+        });
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({ observations }),
+          },
+        ],
+        structuredContent: { observations },
+      };
+    }
+  );
+
+  server.registerTool(
     'get_checklist',
     {
       title: 'Get a Checklist by Id',
