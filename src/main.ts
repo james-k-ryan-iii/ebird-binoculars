@@ -15,15 +15,19 @@ program
   .description('CLI interface for interacting with eBird API')
   .version('0.1.0');
 
-program
+const mcp = program
   .command('mcp')
-  .description('Start local MCP server for AI agent use (STDIO)')
+  .description('Start an MCP server for AI agent use');
+
+mcp
+  .command('stdio')
+  .description('Start a local STDIO MCP server')
   .action(async () => {
     await EBirdBinocularsMcpServer.start();
   });
 
-program
-  .command('serve')
+mcp
+  .command('server')
   .description('Start a networked MCP server over HTTP with token authentication')
   .requiredOption('--token <token>', 'Bearer token required for client authentication')
   .option('--port <number>', 'Port to listen on', '8080')
