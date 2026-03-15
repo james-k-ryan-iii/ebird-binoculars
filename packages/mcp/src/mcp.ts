@@ -9,7 +9,7 @@ import { requireBearerAuth } from '@modelcontextprotocol/sdk/server/auth/middlew
 import { z } from 'zod';
 
 import EbirdClient from '@ebird-binoculars/client';
-import { getApiKey } from '@ebird-binoculars/client';
+import { getApiKey } from './config';
 import {
   InMemoryOAuthProvider,
   type ClientCredentials,

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import EbirdClient from '../src/api/ebird';
-import { getApiKey } from '../src/config';
+import { getApiKey } from './test-config';
 
 test('it gets taxonomy filtered by species codes', async () => {
   const client = new EbirdClient(await getApiKey());

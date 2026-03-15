@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import EbirdClient from '../src/api/ebird';
-import { getApiKey } from '../src/config';
+import { getApiKey } from './test-config';
 
 const REGION_CODE = 'US-MA';
 

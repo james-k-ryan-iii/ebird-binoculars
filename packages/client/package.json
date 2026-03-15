@@ -1,6 +1,25 @@
 {
   "name": "@ebird-binoculars/client",
   "version": "1.0.0",
-  "main": "src/index.ts",
-  "types": "src/index.ts"
+  "description": "TypeScript client for the eBird API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  }
 }
