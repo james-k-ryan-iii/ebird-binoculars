@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
-import EbirdApi from '../../src/api/ebird';
-import { getApiKey } from '../../src/config';
+import EbirdApi from '../src/api/ebird';
+import { getApiKey } from '../src/config';
 
 const REGION_CODE = 'US-MA';
 const LONGITUDE = -71.12;
