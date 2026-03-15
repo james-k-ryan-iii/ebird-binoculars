@@ -76,6 +76,292 @@ const configureMcpServer = async (server: McpServer) => {
   );
 
   server.registerTool(
+    'get_recent_regional_observations',
+    {
+      title: 'Get Recent Observations in a Region',
+      description:
+        'Get recent bird observations for a given eBird region code (e.g. "US-NY", "CA-ON")',
+      inputSchema: z.object({
+        regionCode: z.string(),
+        back: z
+          .number('Number of days back to look for observations (1-30)')
+          .optional(),
+        hotspot: z.boolean('Only return observations from hotspots').optional(),
+        includeProvisional: z
+          .boolean('Include unreviewed observations')
+          .optional(),
+        maxResults: z
+          .number('Maximum number of results to return (1-10,000)')
+          .optional(),
+        sppLocale: z
+          .string('Locale for species common names (e.g. "en", "es")')
+          .optional(),
+      }),
+    },
+    async ({ regionCode, back, hotspot, includeProvisional, maxResults, sppLocale }) => {
+      const observations = await api
+        .observations()
+        .getRecentRegionalObservations({
+          regionCode,
+          options: { back, hotspot, includeProvisional, maxResults, sppLocale },
+        });
+
+      return {
+        content: [{ type: 'text', text: JSON.stringify({ observations }) }],
+        structuredContent: { observations },
+      };
+    }
+  );
+
+  server.registerTool(
+    'get_recent_notable_regional_observations',
+    {
+      title: 'Get Recent Notable Observations in a Region',
+      description:
+        'Get recent notable (rare/unusual) bird observations for a given eBird region code',
+      inputSchema: z.object({
+        regionCode: z.string(),
+        back: z
+          .number('Number of days back to look for observations (1-30)')
+          .optional(),
+        hotspot: z.boolean('Only return observations from hotspots').optional(),
+        maxResults: z
+          .number('Maximum number of results to return (1-10,000)')
+          .optional(),
+        sppLocale: z
+          .string('Locale for species common names (e.g. "en", "es")')
+          .optional(),
+      }),
+    },
+    async ({ regionCode, back, hotspot, maxResults, sppLocale }) => {
+      const observations = await api
+        .observations()
+        .getRecentNotableRegionalObservations({
+          regionCode,
+          options: { back, hotspot, maxResults, sppLocale },
+        });
+
+      return {
+        content: [{ type: 'text', text: JSON.stringify({ observations }) }],
+        structuredContent: { observations },
+      };
+    }
+  );
+
+  server.registerTool(
+    'get_recent_regional_species_observations',
+    {
+      title: 'Get Recent Observations of a Species in a Region',
+      description:
+        'Get recent observations of a specific species in a given eBird region code',
+      inputSchema: z.object({
+        regionCode: z.string(),
+        speciesCode: z.string('eBird species code (e.g. "norcar" for Northern Cardinal)'),
+        back: z
+          .number('Number of days back to look for observations (1-30)')
+          .optional(),
+        hotspot: z.boolean('Only return observations from hotspots').optional(),
+        includeProvisional: z
+          .boolean('Include unreviewed observations')
+          .optional(),
+        maxResults: z
+          .number('Maximum number of results to return (1-10,000)')
+          .optional(),
+        sppLocale: z
+          .string('Locale for species common names (e.g. "en", "es")')
+          .optional(),
+      }),
+    },
+    async ({ regionCode, speciesCode, back, hotspot, includeProvisional, maxResults, sppLocale }) => {
+      const observations = await api
+        .observations()
+        .getRecentRegionalSpeciesObservations({
+          regionCode,
+          speciesCode,
+          options: { back, hotspot, includeProvisional, maxResults, sppLocale },
+        });
+
+      return {
+        content: [{ type: 'text', text: JSON.stringify({ observations }) }],
+        structuredContent: { observations },
+      };
+    }
+  );
+
+  server.registerTool(
+    'get_recent_nearby_observations',
+    {
+      title: 'Get Recent Nearby Observations',
+      description:
+        'Get recent bird observations near a given latitude/longitude',
+      inputSchema: z.object({
+        lat: z.number('Latitude of the location (-90 to 90)'),
+        lng: z.number('Longitude of the location (-180 to 180)'),
+        back: z
+          .number('Number of days back to look for observations (1-30)')
+          .optional(),
+        dist: z
+          .number('Search radius in kilometers (0-50, default 25)')
+          .optional(),
+        hotspot: z.boolean('Only return observations from hotspots').optional(),
+        includeProvisional: z
+          .boolean('Include unreviewed observations')
+          .optional(),
+        maxResults: z
+          .number('Maximum number of results to return (1-10,000)')
+          .optional(),
+        sppLocale: z
+          .string('Locale for species common names (e.g. "en", "es")')
+          .optional(),
+      }),
+    },
+    async ({ lat, lng, back, dist, hotspot, includeProvisional, maxResults, sppLocale }) => {
+      const observations = await api
+        .observations()
+        .getRecentNearbyObservations({
+          lat,
+          lng,
+          options: { back, dist, hotspot, includeProvisional, maxResults, sppLocale },
+        });
+
+      return {
+        content: [{ type: 'text', text: JSON.stringify({ observations }) }],
+        structuredContent: { observations },
+      };
+    }
+  );
+
+  server.registerTool(
+    'get_recent_nearby_species_observations',
+    {
+      title: 'Get Recent Nearby Observations of a Species',
+      description:
+        'Get recent observations of a specific species near a given latitude/longitude',
+      inputSchema: z.object({
+        speciesCode: z.string('eBird species code (e.g. "norcar" for Northern Cardinal)'),
+        lat: z.number('Latitude of the location (-90 to 90)'),
+        lng: z.number('Longitude of the location (-180 to 180)'),
+        back: z
+          .number('Number of days back to look for observations (1-30)')
+          .optional(),
+        dist: z
+          .number('Search radius in kilometers (0-50, default 25)')
+          .optional(),
+        hotspot: z.boolean('Only return observations from hotspots').optional(),
+        includeProvisional: z
+          .boolean('Include unreviewed observations')
+          .optional(),
+        maxResults: z
+          .number('Maximum number of results to return (1-10,000)')
+          .optional(),
+        sppLocale: z
+          .string('Locale for species common names (e.g. "en", "es")')
+          .optional(),
+      }),
+    },
+    async ({ speciesCode, lat, lng, back, dist, hotspot, includeProvisional, maxResults, sppLocale }) => {
+      const observations = await api
+        .observations()
+        .getRecentNearbySpeciesObservations({
+          speciesCode,
+          lat,
+          lng,
+          options: { back, dist, hotspot, includeProvisional, maxResults, sppLocale },
+        });
+
+      return {
+        content: [{ type: 'text', text: JSON.stringify({ observations }) }],
+        structuredContent: { observations },
+      };
+    }
+  );
+
+  server.registerTool(
+    'get_nearest_species_observations',
+    {
+      title: 'Get Nearest Observations of a Species',
+      description:
+        'Get the nearest observations of a specific species to a given latitude/longitude',
+      inputSchema: z.object({
+        speciesCode: z.string('eBird species code (e.g. "norcar" for Northern Cardinal)'),
+        lat: z.number('Latitude of the location (-90 to 90)'),
+        lng: z.number('Longitude of the location (-180 to 180)'),
+        back: z
+          .number('Number of days back to look for observations (1-30)')
+          .optional(),
+        dist: z
+          .number('Search radius in kilometers (0-50, default 25)')
+          .optional(),
+        hotspot: z.boolean('Only return observations from hotspots').optional(),
+        includeProvisional: z
+          .boolean('Include unreviewed observations')
+          .optional(),
+        maxResults: z
+          .number('Maximum number of results to return (1-10,000)')
+          .optional(),
+        sppLocale: z
+          .string('Locale for species common names (e.g. "en", "es")')
+          .optional(),
+      }),
+    },
+    async ({ speciesCode, lat, lng, back, dist, hotspot, includeProvisional, maxResults, sppLocale }) => {
+      const observations = await api
+        .observations()
+        .getNearestSpeciesObservations({
+          speciesCode,
+          lat,
+          lng,
+          options: { back, dist, hotspot, includeProvisional, maxResults, sppLocale },
+        });
+
+      return {
+        content: [{ type: 'text', text: JSON.stringify({ observations }) }],
+        structuredContent: { observations },
+      };
+    }
+  );
+
+  server.registerTool(
+    'get_recent_nearby_notable_observations',
+    {
+      title: 'Get Recent Notable Observations Nearby',
+      description:
+        'Get recent notable (rare/unusual) bird observations near a given latitude/longitude',
+      inputSchema: z.object({
+        lat: z.number('Latitude of the location (-90 to 90)'),
+        lng: z.number('Longitude of the location (-180 to 180)'),
+        back: z
+          .number('Number of days back to look for observations (1-30)')
+          .optional(),
+        dist: z
+          .number('Search radius in kilometers (0-50, default 25)')
+          .optional(),
+        hotspot: z.boolean('Only return observations from hotspots').optional(),
+        maxResults: z
+          .number('Maximum number of results to return (1-10,000)')
+          .optional(),
+        sppLocale: z
+          .string('Locale for species common names (e.g. "en", "es")')
+          .optional(),
+      }),
+    },
+    async ({ lat, lng, back, dist, hotspot, maxResults, sppLocale }) => {
+      const observations = await api
+        .observations()
+        .getRecentNearbyNotableObservations({
+          lat,
+          lng,
+          options: { back, dist, hotspot, maxResults, sppLocale },
+        });
+
+      return {
+        content: [{ type: 'text', text: JSON.stringify({ observations }) }],
+        structuredContent: { observations },
+      };
+    }
+  );
+
+  server.registerTool(
     'get_historic_observations_on_date',
     {
       title: 'Get Historic Bird Observations on Date',
