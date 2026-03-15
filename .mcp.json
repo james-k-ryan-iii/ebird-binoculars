@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ebird-binoculars": {
+      "command": "bun",
+      "args": ["run", "src/main.ts", "mcp", "stdio"]
+    }
+  }
+}
