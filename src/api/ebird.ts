@@ -3,6 +3,7 @@ import EBirdHotspotsApi from './hotspots';
 import EbirdObservationsApi from './observations';
 import EBirdProductApi from './product';
 import EBirdRegionsApi from './regions';
+import EBirdTaxonomyApi from './taxonomy';
 
 export default class EbirdApi {
   private observationsApi: EbirdObservationsApi;
@@ -10,6 +11,7 @@ export default class EbirdApi {
   private productApi: EBirdProductApi;
   private geographyApi: EBirdGeographyApi;
   private hotspotsApi: EBirdHotspotsApi;
+  private taxonomyApi: EBirdTaxonomyApi;
 
   constructor(apiKey: string) {
     this.observationsApi = new EbirdObservationsApi(apiKey);
@@ -17,6 +19,7 @@ export default class EbirdApi {
     this.productApi = new EBirdProductApi(apiKey);
     this.geographyApi = new EBirdGeographyApi(apiKey);
     this.hotspotsApi = new EBirdHotspotsApi(apiKey);
+    this.taxonomyApi = new EBirdTaxonomyApi(apiKey);
   }
 
   observations() {
@@ -37,5 +40,9 @@ export default class EbirdApi {
 
   hotspots() {
     return this.hotspotsApi;
+  }
+
+  taxonomy() {
+    return this.taxonomyApi;
   }
 }
