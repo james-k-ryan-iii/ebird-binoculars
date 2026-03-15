@@ -16,18 +16,14 @@ program
   .description('CLI interface for interacting with eBird API')
   .version('0.1.0');
 
-const mcp = program
-  .command('mcp')
-  .description('Start an MCP server for AI agent use');
-
-mcp
+program
   .command('stdio')
   .description('Start a local STDIO MCP server')
   .action(async () => {
     await EBirdBinocularsMcpServer.start();
   });
 
-mcp
+program
   .command('server')
   .description(
     'Start a networked MCP server over HTTP with OAuth 2.0 authentication'
