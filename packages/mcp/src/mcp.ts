@@ -8,7 +8,7 @@ import { mcpAuthRouter } from '@modelcontextprotocol/sdk/server/auth/router.js';
 import { requireBearerAuth } from '@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js';
 import { z } from 'zod';
 
-import EbirdApi from '@ebird-binoculars/client';
+import EbirdClient from '@ebird-binoculars/client';
 import { getApiKey } from '@ebird-binoculars/client';
 import {
   InMemoryOAuthProvider,
@@ -16,7 +16,7 @@ import {
 } from './auth/provider';
 
 const getApiClient = async () => {
-  return new EbirdApi(await getApiKey());
+  return new EbirdClient(await getApiKey());
 };
 
 const configureMcpServer = async (server: McpServer) => {
