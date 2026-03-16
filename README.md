@@ -11,17 +11,26 @@ A TypeScript monorepo providing a fully-typed **eBird API client** and an **MCP 
 
 ## Prerequisites
 
-- [Bun](https://bun.sh) runtime
 - An [eBird API key](https://ebird.org/api/keygen)
 
-## Getting Started
+## Quick Start (MCP Server)
+
+Install the MCP server globally:
 
 ```bash
-# Install dependencies
-bun install
+npm install -g @ebird-binoculars/mcp
+```
 
-# Build all packages
-bun run build
+Prebuilt binaries are included for macOS (ARM64, x64), Linux (x64), and Windows (x64).
+
+Configure your eBird API key:
+
+```bash
+# Interactive prompt
+ebird-mcp auth
+
+# Or set via environment variable
+export EBIRD_API_KEY=your-api-key
 ```
 
 ## Client Usage
@@ -74,27 +83,15 @@ For the full eBird API reference, see the [Postman documentation](https://docume
 
 The MCP server exposes 11 eBird tools to AI clients. It supports two transport modes: **stdio** (local) and **HTTP** (networked with OAuth 2.0).
 
-### Authenticate
-
-Before starting the server, configure your eBird API key:
-
-```bash
-# Interactive prompt
-bun run start -- auth
-
-# Or set via environment variable
-export EBIRD_API_KEY=your-api-key
-```
-
 ### Stdio Mode
 
 Start a local stdio MCP server for direct integration with AI clients:
 
 ```bash
-bun run start -- stdio
+ebird-mcp stdio
 ```
 
-#### Claude Desktop configuration
+#### Claude Desktop / Claude Code configuration
 
 Add to your `claude_desktop_config.json`:
 
@@ -102,23 +99,7 @@ Add to your `claude_desktop_config.json`:
 {
   "mcpServers": {
     "ebird-binoculars": {
-      "command": "bun",
-      "args": ["run", "--filter", "@ebird-binoculars/mcp", "start", "--", "stdio"],
-      "env": {
-        "EBIRD_API_KEY": "your-api-key"
-      }
-    }
-  }
-}
-```
-
-Or if you've built the standalone binary:
-
-```json
-{
-  "mcpServers": {
-    "ebird-binoculars": {
-      "command": "./dist/ebird-mcp",
+      "command": "ebird-mcp",
       "args": ["stdio"],
       "env": {
         "EBIRD_API_KEY": "your-api-key"
@@ -134,10 +115,10 @@ Start a networked MCP server with OAuth 2.0 authentication:
 
 ```bash
 # Basic usage
-bun run start -- server --port 8080 --client-id my-client --client-secret my-secret
+ebird-mcp server --port 8080 --client-id my-client --client-secret my-secret
 
 # With custom issuer URL
-bun run start -- server --port 8080 --issuer-url https://mcp.example.com --client-id my-client --client-secret my-secret
+ebird-mcp server --port 8080 --issuer-url https://mcp.example.com --client-id my-client --client-secret my-secret
 ```
 
 #### Environment variables
@@ -188,8 +169,16 @@ The assistant will use tools like `get_recent_nearby_notable_observations` with 
 
 ## Development
 
+Requires [Bun](https://bun.sh) runtime.
+
 ```bash
-# Run tests
+# Install dependencies
+bun install
+
+# Build all packages
+bun run build
+
+# Run tests (requires EBIRD_API_KEY)
 bun test
 
 # Lint
