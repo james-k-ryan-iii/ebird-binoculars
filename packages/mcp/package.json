@@ -16,14 +16,18 @@
   },
   "files": [
     "bin",
-    "binaries",
     "dist"
   ],
   "scripts": {
     "start": "bun run src/main.ts",
-    "build": "bun build --target=bun --outdir=dist --entry-naming=[name].js src/main.ts src/index.ts",
-    "build:platforms": "node scripts/build-platforms.js",
-    "prepublishOnly": "npm run build && npm run build:platforms"
+    "build": "bun build --target=node --minify --packages=bundle --outdir=dist --entry-naming=[name].js src/main.ts src/index.ts && cp dist/main.js bin/ebird-mcp.js && chmod +x bin/ebird-mcp.js",
+    "prepublishOnly": "npm run build"
   },
-  "license": "MIT"
+  "devDependencies": {
+    "@ebird-binoculars/client": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "commander": "^14.0.3",
+    "express": "^5.2.1",
+    "zod": "^4.3.6"
+  }
 }
