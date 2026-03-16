@@ -1,10 +1,7 @@
 #!/usr/bin/env node
 
-import { password } from '@inquirer/prompts';
 import { Command } from 'commander';
-import ora from 'ora';
 
-import EbirdClient from '@ebird-binoculars/client';
 import type { ClientCredentials } from './auth/provider';
 import { EBirdBinocularsMcpServer } from './mcp';
 
@@ -77,38 +74,5 @@ program
       await EBirdBinocularsMcpServer.startHttp({ port, issuerUrl, clients });
     }
   );
-
-program
-  .command('auth')
-  .description('Configure local authentication for eBird API')
-  .action(async () => {
-    const apiKey = await password({
-      message: 'Enter your eBird API key: ',
-      mask: '*',
-    });
-
-    const spinner = ora('Verifying eBird API access...').start();
-
-    const api = new EbirdClient(apiKey);
-
-    try {
-      await api.regions().getSubRegionList({
-        regionType: 'country',
-        regionCode: 'world',
-      });
-    } catch (e) {
-      spinner.stopAndPersist({
-        text: 'Failed to verify eBird access due to error! Confirm the key you entered is valid',
-      });
-      throw e;
-    }
-
-    spinner.stopAndPersist({ text: 'Verified eBird API access!' });
-
-    console.log(
-      '\nTo use this key, set the EBIRD_API_KEY environment variable:\n' +
-        `  export EBIRD_API_KEY="${apiKey}"\n`
-    );
-  });
 
 program.parse();
