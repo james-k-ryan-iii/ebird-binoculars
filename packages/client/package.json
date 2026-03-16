@@ -2,6 +2,20 @@
   "name": "@ebird-binoculars/client",
   "version": "1.0.0",
   "description": "TypeScript client for the eBird API",
+  "author": "james-k-ryan-iii",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/james-k-ryan-iii/ebird-binoculars",
+    "directory": "packages/client"
+  },
+  "keywords": [
+    "ebird",
+    "birding",
+    "ornithology",
+    "api-client",
+    "typescript"
+  ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -14,11 +28,13 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc",
     "prepublishOnly": "npm run build"
   },
-  "license": "MIT",
   "engines": {
     "node": ">=18"
   }
