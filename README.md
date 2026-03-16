@@ -2,22 +2,22 @@
 
 A TypeScript monorepo providing a fully-typed **eBird API client** and an **MCP server** that exposes bird observation data to AI assistants like Claude.
 
-## Packages
-
 | Package | Description |
 |---|---|
 | `@ebird-binoculars/client` | TypeScript client for the [eBird API](https://documenter.getpostman.com/view/664302/S1ENwy59) |
 | `@ebird-binoculars/mcp` | MCP server exposing eBird data via stdio or HTTP |
 
-## Getting Started
+## Client
+
+### Getting Started
 
 ```bash
 npm install @ebird-binoculars/client
 ```
 
-You'll need an [eBird API key](https://ebird.org/api/keygen) to use the client.
+You'll need an [eBird API key](https://ebird.org/api/keygen).
 
-## Client Usage
+### Usage
 
 ```typescript
 import EbirdClient from '@ebird-binoculars/client';
@@ -67,7 +67,7 @@ For the full eBird API reference, see the [Postman documentation](https://docume
 
 The MCP server exposes 11 eBird tools to AI clients. It supports two transport modes: **stdio** (local) and **HTTP** (networked with OAuth 2.0).
 
-Install the MCP server globally:
+### Getting Started
 
 ```bash
 npm install -g @ebird-binoculars/mcp
