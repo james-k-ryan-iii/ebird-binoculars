@@ -24,5 +24,6 @@
     "build": "bun build --target=bun --outdir=dist --entry-naming=[name].js src/main.ts src/index.ts",
     "build:platforms": "node scripts/build-platforms.js",
     "prepublishOnly": "npm run build && npm run build:platforms"
-  }
+  },
+  "license": "MIT"
 }

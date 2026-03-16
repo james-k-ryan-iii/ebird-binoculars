@@ -192,4 +192,4 @@ bun run prettier --write .
 
 ## License
 
-ISC
+MIT
