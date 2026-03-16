@@ -1,34 +1,12 @@
-import { secrets } from 'bun';
-
-const APPLICATION_NAME = 'com.ebird.binoculars;';
-const KEY_NAME = 'ebird.api.key';
-
 const ENVIRONMENT_VAR = 'EBIRD_API_KEY';
 
 export const getApiKey = async () => {
   const environmentKey = process.env[ENVIRONMENT_VAR];
-  if (environmentKey) {
-    return environmentKey;
-  }
-
-  const apiKey = await secrets.get({
-    service: APPLICATION_NAME,
-    name: KEY_NAME,
-  });
-
-  if (!apiKey) {
+  if (!environmentKey) {
     throw new Error(
-      'Could not find eBird API key! Either provide the key via `EBIRD_API_KEY` or run `ebird-mcp auth` to configure local authentication'
+      'Could not find an eBird API key, be sure to set the EBIRD_API_KEY environment variable!'
     );
   }
 
-  return apiKey;
-};
-
-export const setApiKey = async (apiKey: string) => {
-  await secrets.set({
-    service: APPLICATION_NAME,
-    name: KEY_NAME,
-    value: apiKey,
-  });
+  return environmentKey;
 };
