@@ -75,13 +75,9 @@ npm install -g @ebird-binoculars/mcp
 
 Prebuilt binaries are included for macOS (ARM64, x64), Linux (x64), and Windows (x64).
 
-Configure your eBird API key:
+Set your eBird API key:
 
 ```bash
-# Interactive prompt
-ebird-mcp auth
-
-# Or set via environment variable
 export EBIRD_API_KEY=your-api-key
 ```
 
