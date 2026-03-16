@@ -31,7 +31,7 @@
       "bin": {
         "ebird-mcp": "bin/ebird-mcp.js",
       },
-      "dependencies": {
+      "devDependencies": {
         "@ebird-binoculars/client": "workspace:*",
         "@modelcontextprotocol/sdk": "^1.27.1",
         "commander": "^14.0.3",
