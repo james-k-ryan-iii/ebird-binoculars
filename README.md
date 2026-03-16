@@ -127,19 +127,11 @@ ebird-mcp server --port 8080 --issuer-url https://mcp.example.com --client-id my
 | `MCP_OAUTH_CLIENTS` | OAuth clients in `id:secret,id:secret` format |
 | `MCP_ALLOWED_REDIRECT_URIS` | Comma-separated allowed OAuth redirect URIs |
 
-#### Remote MCP client configuration
+#### Connecting a remote MCP client
 
-Connect any MCP-compatible client to the HTTP server:
+In Claude, add a custom connector under **Settings > Connectors > Add custom connector**. Enter the address where the server is hosted, and under **Advanced settings**, provide the `--client-id` and `--client-secret` values you used when starting the server.
 
-```json
-{
-  "mcpServers": {
-    "ebird-binoculars": {
-      "url": "http://localhost:8080"
-    }
-  }
-}
-```
+![Add custom connector dialog](assets/claude-add-connector.png)
 
 ### Available MCP Tools
 
