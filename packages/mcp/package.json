@@ -20,7 +20,7 @@
   ],
   "scripts": {
     "start": "bun run src/main.ts",
-    "build": "bun build --target=node --minify --packages=bundle --outdir=dist --entry-naming=[name].js src/main.ts src/index.ts && cp dist/main.js bin/ebird-mcp.js && chmod +x bin/ebird-mcp.js",
+    "build": "bun build --target=node --minify --packages=bundle --outdir=dist --entry-naming=[name].js src/main.ts src/index.ts && mkdir -p bin && cp dist/main.js bin/ebird-mcp.js && chmod +x bin/ebird-mcp.js",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
