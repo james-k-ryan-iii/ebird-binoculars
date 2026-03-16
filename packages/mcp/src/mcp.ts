@@ -8,7 +8,7 @@ import { mcpAuthRouter } from '@modelcontextprotocol/sdk/server/auth/router.js';
 import { requireBearerAuth } from '@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js';
 import { z } from 'zod';
 
-import EbirdClient from '@ebird-binoculars/client';
+import EbirdClient from 'ebird-binoculars-client';
 import { getApiKey } from './config';
 import {
   InMemoryOAuthProvider,

@@ -7,8 +7,8 @@
   "workspaces": ["packages/*"],
   "scripts": {
     "test": "bun test --recursive",
-    "start": "bun run --filter @ebird-binoculars/mcp start",
-    "build": "bun run --filter @ebird-binoculars/client build && bun run --filter @ebird-binoculars/mcp build"
+    "start": "bun run --filter ebird-binoculars-mcp start",
+    "build": "bun run --filter ebird-binoculars-client build && bun run --filter ebird-binoculars-mcp build"
   },
   "keywords": [],
   "author": "",
@@ -31,7 +31,7 @@
     "*.{js,css,md}": "prettier --write"
   },
   "dependencies": {
-    "@ebird-binoculars/client": "workspace:*",
-    "@ebird-binoculars/mcp": "workspace:*"
+    "ebird-binoculars-client": "workspace:*",
+    "ebird-binoculars-mcp": "workspace:*"
   }
 }

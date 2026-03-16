@@ -1,5 +1,5 @@
 {
-  "name": "@ebird-binoculars/client",
+  "name": "ebird-binoculars-client",
   "version": "1.0.0",
   "description": "TypeScript client for the eBird API",
   "author": "james-k-ryan-iii",

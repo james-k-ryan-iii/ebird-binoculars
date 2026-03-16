@@ -1,5 +1,5 @@
 {
-  "name": "@ebird-binoculars/mcp",
+  "name": "ebird-binoculars-mcp",
   "version": "1.0.0",
   "description": "Model Context Protocol server for the eBird API",
   "author": "james-k-ryan-iii",
@@ -45,7 +45,7 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "@ebird-binoculars/client": "workspace:*",
+    "ebird-binoculars-client": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.27.1",
     "commander": "^14.0.3",
     "express": "^5.2.1",

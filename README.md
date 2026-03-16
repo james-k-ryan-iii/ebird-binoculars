@@ -4,15 +4,15 @@ A TypeScript monorepo providing a fully-typed **eBird API client** and an **MCP 
 
 | Package | Description |
 |---|---|
-| `@ebird-binoculars/client` | TypeScript client for the [eBird API](https://documenter.getpostman.com/view/664302/S1ENwy59) |
-| `@ebird-binoculars/mcp` | MCP server exposing eBird data via stdio or HTTP |
+| `ebird-binoculars-client` | TypeScript client for the [eBird API](https://documenter.getpostman.com/view/664302/S1ENwy59) |
+| `ebird-binoculars-mcp` | MCP server exposing eBird data via stdio or HTTP |
 
 ## Client
 
 ### Getting Started
 
 ```bash
-npm install @ebird-binoculars/client
+npm install ebird-binoculars-client
 ```
 
 You'll need an [eBird API key](https://ebird.org/api/keygen).
@@ -20,7 +20,7 @@ You'll need an [eBird API key](https://ebird.org/api/keygen).
 ### Usage
 
 ```typescript
-import EbirdClient from '@ebird-binoculars/client';
+import EbirdClient from 'ebird-binoculars-client';
 
 const client = new EbirdClient('your-ebird-api-key');
 
@@ -70,7 +70,7 @@ The MCP server exposes 11 eBird tools to AI clients. It supports two transport m
 ### Getting Started
 
 ```bash
-npm install -g @ebird-binoculars/mcp
+npm install -g ebird-binoculars-mcp
 ```
 
 Prebuilt binaries are included for macOS (ARM64, x64), Linux (x64), and Windows (x64).
