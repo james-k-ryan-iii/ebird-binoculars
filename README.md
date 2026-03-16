@@ -9,29 +9,13 @@ A TypeScript monorepo providing a fully-typed **eBird API client** and an **MCP 
 | `@ebird-binoculars/client` | TypeScript client for the [eBird API](https://documenter.getpostman.com/view/664302/S1ENwy59) |
 | `@ebird-binoculars/mcp` | MCP server exposing eBird data via stdio or HTTP |
 
-## Prerequisites
-
-- An [eBird API key](https://ebird.org/api/keygen)
-
-## Quick Start (MCP Server)
-
-Install the MCP server globally:
+## Getting Started
 
 ```bash
-npm install -g @ebird-binoculars/mcp
+npm install @ebird-binoculars/client
 ```
 
-Prebuilt binaries are included for macOS (ARM64, x64), Linux (x64), and Windows (x64).
-
-Configure your eBird API key:
-
-```bash
-# Interactive prompt
-ebird-mcp auth
-
-# Or set via environment variable
-export EBIRD_API_KEY=your-api-key
-```
+You'll need an [eBird API key](https://ebird.org/api/keygen) to use the client.
 
 ## Client Usage
 
@@ -82,6 +66,24 @@ For the full eBird API reference, see the [Postman documentation](https://docume
 ## MCP Server
 
 The MCP server exposes 11 eBird tools to AI clients. It supports two transport modes: **stdio** (local) and **HTTP** (networked with OAuth 2.0).
+
+Install the MCP server globally:
+
+```bash
+npm install -g @ebird-binoculars/mcp
+```
+
+Prebuilt binaries are included for macOS (ARM64, x64), Linux (x64), and Windows (x64).
+
+Configure your eBird API key:
+
+```bash
+# Interactive prompt
+ebird-mcp auth
+
+# Or set via environment variable
+export EBIRD_API_KEY=your-api-key
+```
 
 ### Stdio Mode
 
