@@ -1,11 +1,10 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 
 import { password } from '@inquirer/prompts';
 import { Command } from 'commander';
 import ora from 'ora';
 
 import EbirdClient from '@ebird-binoculars/client';
-import { setApiKey } from './config';
 import type { ClientCredentials } from './auth/provider';
 import { EBirdBinocularsMcpServer } from './mcp';
 
@@ -106,7 +105,10 @@ program
 
     spinner.stopAndPersist({ text: 'Verified eBird API access!' });
 
-    await setApiKey(apiKey);
+    console.log(
+      '\nTo use this key, set the EBIRD_API_KEY environment variable:\n' +
+        `  export EBIRD_API_KEY="${apiKey}"\n`
+    );
   });
 
 program.parse();
